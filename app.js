@@ -42,6 +42,7 @@ function chime(n) {   // one soft music-box note
 // ---- screen stays on during a story, and may switch off after it ----
 let lock = null, wantLock = false;
 async function keepAwake(on) {
+  if (window.Phone) { window.Phone.awake(on); return; }   // inside the Android app (android/)
   wantLock = on;
   try {
     if (on && !lock && navigator.wakeLock) { const l = await navigator.wakeLock.request("screen"); l.addEventListener("release", () => { if (lock === l) lock = null; }); lock = l; if (!wantLock) l.release(); }
@@ -179,6 +180,7 @@ addEventListener("contextmenu", e => e.preventDefault());
 showNarrator(); requestAnimationFrame(tick);
 
 // ---- works without internet: keep every recording on the phone ----
+if (window.Phone) return;   // the Android app carries every file inside it
 if (!("serviceWorker" in navigator) || !("caches" in window)) return;
 try {
   const had = !!(await navigator.serviceWorker.getRegistration())?.active;

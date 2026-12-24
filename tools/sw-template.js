@@ -6,7 +6,7 @@ self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c
 // Other apps on the same site have caches too: only ever clear out this app's own old ones.
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("goodnight-app-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET") return;
+  if (e.request.method !== "GET" || e.request.url.includes(".apk")) return;
   e.respondWith((async () => {
     if (e.request.url.includes("/audio/")) return (await (await caches.open("goodnight-voice")).match(e.request)) || fetch(e.request);
     const app = await caches.open(CACHE);

@@ -10,8 +10,12 @@ opens full screen and works without internet.
 - **Narrator on / You read** (top right): turns the voice and automatic page turning off, for reading aloud yourself.
 
 ## Install on the phone
-Open the site link in Chrome, tap **⋮**, then **Install app** or **Add to Home screen**.
-Wait for "All stories saved" at the bottom (about 9 MB). After that it works without internet.
+On the phone, download [goodnight-stories.apk](https://github.com/LuckyBrad08/goodnight-stories/raw/main/goodnight-stories.apk)
+and open it. Everything is inside the app, so it never needs the internet.
+
+It also runs as a website (GitHub Pages) and works without internet once it says "All stories saved". Many versions of Chrome
+only allow one installed web app per web address, so if another app from the same `github.io` address is installed,
+Chrome says "already installed". That is why there is an Android app too.
 
 ## Change or add a story
 Words, choices and pictures are all in `stories.json`. A picture is written as `place|thing x y size|thing:mood x y size`;
@@ -20,7 +24,8 @@ the places and things are listed in `art.js`.
 1. Edit `stories.json`.
 2. Record the narrator: `python3 tools/narrate.py` (what it needs is at the top of that file). Only changed lines are
    recorded, and each is checked for misread words. To try another reading of one line: `--only moon-1 --again --seed 20`.
-3. Run `python3 tools/build.py`, so that installed phones pick up the change.
+3. Run `python3 tools/build.py`, so that the website picks up the change.
+4. Rebuild the Android app: see the top of `android/build.py`.
 
 ## Credits
 Narration made with [Reverb-TTS](https://huggingface.co/software-mansion/Reverb-TTS) by Software Mansion (CC BY-NC 4.0,
