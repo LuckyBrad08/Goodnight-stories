@@ -12,8 +12,8 @@ import argparse, difflib, hashlib, json, re, subprocess
 from pathlib import Path
 import numpy as np
 
-SAY = {}                          # words the voice gets wrong, spelled the way they sound: {"Zuri": "Zoori"}
-NAMES = "Fern, Nell, Zuri, Pim"   # helps the recogniser to spell the characters
+SAY = {"Giraffe": "Jiraffe"}                    # words the voice gets wrong, spelled the way they sound: {"Zuri": "Zoori"}
+NAMES = "Fern, Nell, Zuri, Pim, Bo, Dot, Puffin, Posy, Ember"   # helps the recogniser to spell the characters
 TAKES = 5                         # how often a misread line is tried
 LOUDNESS = -19
 APP = Path(__file__).resolve().parent.parent

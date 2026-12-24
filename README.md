@@ -1,6 +1,6 @@
 # Goodnight Stories
 
-Six narrated bedtime stories for a five-year-old, on a phone held upright. A web app that installs on Android,
+Ten narrated bedtime stories for a five-year-old, on a phone held upright. A web app that installs on Android,
 opens full screen and works without internet.
 
 - **Narrator**: recorded in advance with the Reverb-TTS voice model (voice `en_female_narrator`). Each word lights up as it is read.

@@ -155,5 +155,114 @@
  {"t":"Pim put on his little coat, and walked down the quiet street. Pat, pat, pat, went his feet. All the windows were dark, except for one.","s":"street|moon 290 70 0.7|mouse 110 376 1.4|parcel 180 376 0.7"},
  {"on":0,"t":["He climbed up to the window, and he put the dream under a pillow. “One flying dream,” whispered Pim. “As light as a feather.”","He climbed up to the window, and he put the dream under a pillow. “One swimming dream,” whispered Pim. “As blue as the sea.”"],"s":["room|bed 165 376 1.6|mouse 315 376 0.8","room|bed 165 376 1.6|mouse 315 376 0.8"]},
  {"t":"And do you know whose pillow it was? It was yours. So close your eyes, and see if you can find it. Good night, Pim. Good night, you.","s":"room|moon:z 272 105 0.55|bed 180 376 1.8"}
+ ]},
+
+{"id":"trunk","title":"Where Does My Trunk Go?","sky":["#3b2c4c","#b8705a"],"cover":"savanna|moon 285 75 0.7|elephant:u 165 376 1.75",
+ "flow":[
+ {"t":"The sun went down over the wide, golden grass. All the elephants lay down to sleep. All except one. He was small and round, and his name was Bo.","s":"savanna|moon 285 80 0.9|elephant 160 374 1.5"},
+ {"t":"Bo could not get comfortable. His ears were fine. His feet were fine. But his trunk was very long. “Where does my trunk go?” asked Bo.","s":"savanna|elephant 180 376 2.1"},
+ {"t":"He put it out in front. It tickled. He put it on top of his head. It fell off. He put it under his tummy. Toot, went the trunk. And that made Bo laugh.","s":"savanna|elephant:u 180 376 2.1"},
+ {"ask":"Who should Bo ask? Tall Giraffe, by the trees? Or Flamingo, in the water?",
+  "a":{"l":"Tall Giraffe","i":"giraffe","p":[
+   {"t":"Bo walked over to the trees. “Giraffe, where do you put your long, long neck?” “I fold it up,” said Giraffe. “Down, and down, and round, like a slow, sleepy slide.”","s":"savanna|giraffe 255 372 1.7|elephant 95 376 1.2"},
+   {"t":"Giraffe folded her long neck, and rested her head on her own soft back. She looked very cosy. “Good night, Bo,” she said.","s":"savanna|giraffe:z 240 372 1.7|elephant 80 376 1.1"}]},
+  "b":{"l":"Flamingo","i":"flamingo","p":[
+   {"t":"Bo walked down to the still water. “Flamingo, where do you put your long, long legs?” “I tuck one up,” said Flamingo. “One leg down, and one leg up, snug in my feathers.”","s":"waterhole|flamingo 245 366 1.5|elephant 85 374 1.2"},
+   {"t":"Flamingo tucked up one leg, and hid her beak under her wing. She looked very cosy. “Good night, Bo,” she said.","s":"waterhole|flamingo:z 245 366 1.6|elephant 80 374 1.1"}]}},
+ {"t":"Bo tried to do the same. He wobbled to the left. He wobbled to the right. And then he sat down in the soft grass, with a very small bump.","s":"savanna|moon 70 80 0.7|elephant 200 380 1.8"},
+ {"t":"“Perhaps my trunk is still too wide awake,” said Bo. “Perhaps it needs something slow to do.”","s":"savanna|elephant:u 180 376 1.9"},
+ {"ask":"What should his trunk do? Blow some slow bubbles? Or smell the night flowers?",
+  "a":{"l":"Blow bubbles","i":"bubbles","p":[
+   {"t":"Bo dipped his trunk into the water, and blew. Blub. Blub. Blub. Big, slow bubbles floated up, and shone in the light of the moon.","s":"waterhole|moon 285 75 0.8|elephant 130 374 1.6|bubbles 235 290 1.5"},
+   {"t":"Breathe in, very slowly. And blow, very softly. You can do it too. In. And out. With every bubble, his trunk felt a little bit heavier.","s":"waterhole|bubbles 90 200 1.2|bubbles 275 180 1.5|elephant:z 180 374 1.8"}]},
+  "b":{"l":"Smell the flowers","i":"nightflower","p":[
+   {"t":"Bo found the white flowers that open only at night. He put his trunk right up close. They smelled of honey, and of rain.","s":"savanna|elephant 125 376 1.6|nightflower 265 378 1.4"},
+   {"t":"Breathe in, very slowly. And breathe out, very softly. You can do it too. In. And out. With every breath, his trunk felt a little bit heavier.","s":"savanna|elephant:z 180 376 1.8|nightflower 45 380 1.1|nightflower 320 380 1.2"}]}},
+ {"t":"Then Bo heard soft, slow footsteps in the grass. It was his mother. She lay down beside him, as big and as warm as a hill.","s":"savanna|moon 60 70 0.6|elephant 235 376 2.5|elephant 90 378 1.15"},
+ {"on":0,"t":["“Giraffe folds up her neck,” said Bo. “But where does my trunk go?” And his mother smiled.","“Flamingo tucks up her leg,” said Bo. “But where does my trunk go?” And his mother smiled."],"s":["savanna|elephant 215 376 2.4|elephant 80 378 1.15","savanna|elephant 215 376 2.4|elephant 80 378 1.15"]},
+ {"t":"“Your trunk goes here,” she said. And she curled her big trunk around his little one. It did not tickle. It did not fall off. It fitted just right.","s":"savanna|elephant:l 245 376 2.3|elephant:r 85 378 1.3"},
+ {"t":"The grass was quiet. The stars came out, one by one by one. Bo closed his eyes, and so did his trunk. Good night, Bo. Good night, trunk.","s":"savanna|moon:z 180 70 0.8|elephant:lz 245 376 2.3|elephant:rz 85 378 1.3"}
+ ]},
+
+{"id":"boat","title":"The Little Lighthouse","sky":["#1e2c50","#8a86a6"],"cover":"bay|lighthouse 268 318 1.25|boat 105 372 1.1",
+ "flow":[
+ {"t":"At the edge of the sea, on a small, round rock, stood a little lighthouse. Every night, it turned on its light, and watched over the water.","s":"bay|lighthouse 268 318 1.35"},
+ {"t":"Round and round went the light. Slowly, slowly. “Good evening, boats,” said the lighthouse. “This is the way home.” And one by one, the boats came home.","s":"bay|lighthouse 268 318 1.2|redboat 65 330 0.7|greenboat 150 372 0.9"},
+ {"t":"The red boat came home. The green boat came home. But where was Dot? Dot was the smallest boat of all, with one small, yellow sail.","s":"bay|moon 180 80 0.7|lighthouse 268 318 1.1|redboat:z 60 380 0.9|greenboat:z 160 386 0.9"},
+ {"t":"Then a fog came down, as soft and white as a sheep. “I am here,” called Dot. “But I can't see the way.”","s":"open|boat 180 330 1.6|fog 90 250 1.2|fog 270 370 1.3"},
+ {"ask":"How should the lighthouse help Dot? Ring the old brass bell? Or send out Puffin?",
+  "a":{"l":"Ring the bell","i":"bell","p":[
+   {"t":"The lighthouse rang its old brass bell. Dong. Dong. It was a low and gentle sound, and it rolled out softly over the water.","s":"bay|lighthouse 268 318 1.2|bell 105 210 1.6|fog 90 370 1.2"},
+   {"t":"“I can hear you,” called Dot. She sailed a little way, and listened. Dong. She sailed a little way more, and listened. Dong.","s":"open|fog 280 210 1.1|bell 300 110 0.6|boat 150 340 1.6|fog 60 390 1.2"}]},
+  "b":{"l":"Send Puffin","i":"puffin","p":[
+   {"t":"The lighthouse woke up Puffin, who was very good at finding things. Off he flew, into the soft, white fog. Flap, flap, flap.","s":"bay|lighthouse 268 318 1.2|puffin:f 110 220 1.3|fog 90 370 1.2"},
+   {"t":"Puffin sat down on the front of the little boat. “Follow my nose,” he said. “A little to the left. A little to the right.” And Dot sailed slowly on.","s":"open|fog 280 200 1.1|boat 190 340 1.6|puffin 116 306 0.75|fog 60 395 1.1"}]}},
+ {"t":"Bit by bit, the fog grew thin. And there, up ahead, was a light. Round and round. Slowly, slowly. “There you are,” said the lighthouse.","s":"bay|star 60 70 0.4|lighthouse 268 318 1.35|boat 100 372 1.1"},
+ {"t":"“Was it scary, out there?” asked the lighthouse. “Only a little,” said Dot. “I knew that you were looking for me.”","s":"bay|moon 60 75 0.7|lighthouse 268 318 1.2|boat 115 376 1.4"},
+ {"ask":"How should Dot be tucked in? With a patchwork blanket? Or with a song from the waves?",
+  "a":{"l":"A patchwork blanket","i":"quilt","p":[
+   {"t":"Two kind seals brought a patchwork blanket, all red, and blue, and yellow. They tucked it in at the front. They tucked it in at the back.","s":"bay|boat 180 350 1.4|quilt 180 314 1.15|seal 60 384 0.9|seal 305 386 0.85"},
+   {"t":"“Is that snug?” whispered the seals. “Very snug,” said Dot. And the seals lay down close beside her, to keep the blanket warm.","s":"bay|boat:z 180 350 1.5|quilt 180 312 1.25|seal:z 55 386 0.95|seal:z 312 388 0.9"}]},
+  "b":{"l":"A song from the waves","i":"notes","p":[
+   {"t":"The waves began to sing. It was a very old song, and it had only one word in it. Hush, sang the waves. Hush. Hush.","s":"open|moon 285 75 0.7|notes 80 180 1.1|boat 190 340 1.6"},
+   {"t":"Up went Dot, and down went Dot, as gently as breathing. Hush, sang the waves. And her little yellow sail drooped, lower and lower.","s":"open|moon:z 285 75 0.7|star 80 90 0.4|boat:z 180 345 1.7"}]}},
+ {"t":"Now all the boats were home. The red boat was asleep. The green boat was asleep. And Dot gave one small, salty yawn.","s":"bay|redboat:z 48 318 0.62|greenboat:z 172 318 0.62|boat:z 115 388 1.05|lighthouse 268 318 1.1"},
+ {"on":0,"t":["“Thank you for the bell,” whispered Dot. “I will always ring it for you,” said the lighthouse.","“Thank you for Puffin,” whispered Dot. “He is asleep already,” said the lighthouse, “on my very top step.”"],"s":["bay|bell 85 130 0.9|lighthouse 268 318 1.3|boat:z 105 380 1.2","bay|puffin:z 190 330 0.75|lighthouse 268 318 1.3|boat:z 90 384 1.15"]},
+ {"t":"And all night long, the light went round and round. Slowly. Slowly. Over the sea, and over the boats, and over you. Good night, Dot. Good night, little lighthouse.","s":"bay|moon:z 80 80 0.8|lighthouse 268 318 1.35|boat:z 105 378 1.2"}
+ ]},
+
+{"id":"quiet","title":"The Quiet Collector","sky":["#28304f","#7f8fb8"],"cover":"snow|penguin 135 376 1.7|jar:f 260 378 1.3",
+ "flow":[
+ {"t":"Far away, where the snow is deep and blue, there lived a little penguin called Posy. Posy had a small glass jar. But she did not keep sweets in it.","s":"snow|penguin 145 374 1.7|jar 260 378 1.2"},
+ {"t":"Posy collected quiet. Every evening, she went out with her jar, to find the very best quiet of the day. Then she put on the lid, and took it home to bed.","s":"snow|moon 285 80 0.7|penguin 120 374 1.5|jar 215 378 1"},
+ {"t":"But tonight was a noisy night. The wind went whoosh. The ice went crack. And all the other penguins were saying good night, at the very same time.","s":"snow|penguin 60 372 1|penguin 135 380 1.2|penguin 215 372 1.05|penguin 300 380 1.2"},
+ {"t":"“I will have to look a little bit further,” said Posy. Pad, pad, pad, went her feet, over the soft, blue snow.","s":"snow|star 80 80 0.4|penguin 215 374 1.3|jar 285 376 0.8"},
+ {"ask":"Where should Posy look for some quiet? Under the falling snow? Or beside a sleeping seal?",
+  "a":{"l":"The falling snow","i":"flakes","p":[
+   {"t":"Posy stood very still, and held up her jar. Down came the snow. One flake, and another flake, and another. Can you hear it? Listen.","s":"snow|flakes 95 120 1.2|flakes 265 150 1.4|penguin 150 374 1.6|jar 250 378 1"},
+   {"t":"It made no sound at all. “That is a very good quiet,” whispered Posy. She caught a little bit of it, and put on the lid.","s":"snow|flakes 290 130 1|jar:h 235 376 1.7|penguin 110 374 1.6"}]},
+  "b":{"l":"A sleeping seal","i":"seal","p":[
+   {"t":"Posy sat down next to a big, round seal. He was fast asleep. In, and out, he breathed. In, and out. Can you hear it? Listen.","s":"snow|seal:z 235 372 2|penguin 85 376 1.3"},
+   {"t":"It was the smallest sound in the world. “That is a very good quiet,” whispered Posy. She caught a little bit of it, and put on the lid.","s":"snow|seal:z 300 340 1|jar:h 215 378 1.6|penguin 95 374 1.6"}]}},
+ {"t":"Posy looked into the jar. The quiet was pale blue, and it shone a little. But there was still some room at the top.","s":"snow|jar:h 180 370 2.8"},
+ {"t":"“I need one more quiet,” said Posy. “A big one, to go with the little one.” And she climbed slowly, slowly, up the white hill.","s":"snow|moon 80 85 0.8|penguin 230 372 1.2|jar:h 295 374 0.75"},
+ {"ask":"Which big quiet should she choose? The quiet of the stars? Or the quiet of the dancing lights?",
+  "a":{"l":"The stars","i":"star","p":[
+   {"t":"Posy looked up. There were more stars than she could count. They had been shining for a very, very long time, and they had never once made a noise.","s":"snow|star 60 80 0.5|star 145 50 0.4|star 225 105 0.6|star 310 65 0.45|star 110 150 0.35|star 300 170 0.4|penguin 180 374 1.3"},
+   {"t":"She held up the jar, and in came the quiet of the stars. It was silver, and soft, and very, very old. Now the jar was full.","s":"snow|star 90 90 0.5|star 280 80 0.5|jar:f 240 376 1.7|penguin 110 374 1.6"}]},
+  "b":{"l":"The dancing lights","i":"aurora","p":[
+   {"t":"Posy looked up. Green and pink lights were dancing in the sky. They went over, and under, and slowly round. And they did it all without a sound.","s":"snow|aurora 180 130 1.7|penguin 180 374 1.3"},
+   {"t":"She held up the jar, and in came the quiet of the lights. It was green, and as soft as a ribbon. Now the jar was full.","s":"snow|aurora 180 105 1.7|jar:f 240 376 1.7|penguin 110 374 1.6"}]}},
+ {"t":"Posy carried the jar home, very carefully, so that she did not spill one drop. But all the little penguins were still wide awake.","s":"snow|penguin 80 374 1.5|jar:f 155 376 0.9|penguin 225 368 0.8|penguin 275 380 0.9|penguin 325 368 0.8"},
+ {"t":"So Posy took off the lid. Out came the quiet, very slowly. It went over the little penguins, and round them, and in between. And one by one, they closed their eyes.","s":"snow|jar:o 180 340 1.5|penguin:z 60 374 1|penguin:z 120 384 1.1|penguin:z 245 384 1.1|penguin:z 305 374 1"},
+ {"on":0,"t":["There was one small drop left, at the very bottom. It was as soft as falling snow. “This one is for me,” whispered Posy.","There was one small drop left, at the very bottom. It was as slow as a sleeping seal. “This one is for me,” whispered Posy."],"s":["snow|flakes 280 130 1.1|penguin 125 374 1.7|jar:d 245 378 1.5","snow|seal:z 310 340 0.9|penguin 105 374 1.7|jar:d 220 378 1.5"]},
+ {"t":"She put the jar next to her bed, and closed her eyes. And if you listen now, very carefully, you might hear it too. Good night, Posy. Good night, quiet.","s":"snow|moon:z 285 80 0.8|penguin:z 155 376 2|jar:d 275 380 1.1"}
+ ]},
+
+{"id":"dragon","title":"The Dragon's Night Light","sky":["#251f3d","#6d5583"],"cover":"cave|dragon 165 376 1.9|flame 285 376 1",
+ "flow":[
+ {"t":"In a warm, round cave, at the top of a hill, there lived a little dragon called Ember. Ember could make a flame, but only a very small one. It was just as big as a candle.","s":"cave|dragon 160 376 1.8|flame 275 372 1.1"},
+ {"t":"Ember liked the mornings. Ember liked the afternoons. But Ember did not like the dark. “There is too much of it,” said Ember.","s":"cave|dragon 180 376 2.1"},
+ {"t":"“The dark is not empty,” said Grandmother Dragon. “It is full of lovely things. But they are shy. They only come out at night.” “Can we go and see them?” asked Ember.","s":"cave|granny 235 376 2|dragon 90 378 1.3"},
+ {"ask":"What should they look for first? The tiny fireflies? Or the glowing mushrooms?",
+  "a":{"l":"Tiny fireflies","i":"fireflies","p":[
+   {"t":"They sat down in the long grass, and waited. “Now blow out your flame,” whispered Grandmother. Puff, went Ember. And in the dark, a little light came on. And then another.","s":"grass|granny 240 376 1.7|dragon 105 378 1.2|fireflies 90 180 1"},
+   {"t":"The fireflies floated all around them, green and gold. One landed on the end of Ember's nose. “Hello,” whispered Ember. And he kept very, very still.","s":"grass|dragon 180 378 1.9|fireflies 80 170 1.2|fireflies 280 190 1.3|fireflies 180 120 0.9"}]},
+  "b":{"l":"Glowing mushrooms","i":"mushrooms","p":[
+   {"t":"They walked into the soft, deep wood, and waited. “Now blow out your flame,” whispered Grandmother. Puff, went Ember. And in the dark, the mushrooms began to glow.","s":"forest|granny 235 374 1.7|dragon 100 376 1.2|mushrooms 320 388 0.8"},
+   {"t":"They were shining all along the path, blue and green, like tiny lamps. “It is like a little town,” whispered Ember. And he walked on the tips of his toes.","s":"forest|mushrooms 60 384 1.2|mushrooms 300 382 1.4|dragon 175 376 1.5"}]}},
+ {"t":"“I could not see that with my flame on,” said Ember. “No,” said Grandmother. “You need some dark for that.”","s":"forest|granny 235 374 1.9|dragon 95 376 1.35"},
+ {"t":"Ember held Grandmother's hand, and looked all around. The dark was not so big now. It was soft, like a blanket.","s":"hill|moon 290 75 0.7|granny 205 374 1.7|dragon 110 376 1.3"},
+ {"ask":"What should they look for next? A shooting star? Or a wise old owl?",
+  "a":{"l":"A shooting star","i":"shooting","p":[
+   {"t":"They lay on their backs, on the very top of the hill. They looked, and they looked. And then, swish. A star slid down the sky, as quick as a wink.","s":"hill|shooting 150 120 1.3|granny 235 374 1.3|dragon 130 376 1.1"},
+   {"t":"“Did you make a wish?” asked Grandmother. “Yes,” said Ember. “I wished for one more minute of dark.” And Grandmother laughed, very softly.","s":"hill|star 80 80 0.4|star 280 60 0.35|granny 235 374 1.8|dragon 95 376 1.4"}]},
+  "b":{"l":"A wise old owl","i":"owl","p":[
+   {"t":"They stood under the tallest tree, and listened. Hoo, hoo. A big brown owl looked down at them, with two round, shining eyes.","s":"tree|owl 235 215 1.3|granny 120 374 1.2|dragon 45 376 0.9"},
+   {"t":"“Good evening,” said Owl. “Isn't it a beautiful dark tonight?” “Yes,” said Ember. “It is.” And he was surprised, because it was true.","s":"tree|owl 235 215 1.3|dragon 110 376 1.6"}]}},
+ {"t":"On the way home, Ember yawned. A tiny puff of smoke came out. It went up, and up, and up, and turned into nothing at all.","s":"hill|moon 285 80 0.8|smoke 190 215 1|dragon:z 160 376 1.7"},
+ {"on":0,"t":["Ember climbed into his cosy bed. He thought about the fireflies, green and gold. They were still out there, floating softly in the dark.","Ember climbed into his cosy bed. He thought about the mushrooms, blue and green. They were still out there, shining softly in the dark."],"s":["cave|fireflies 85 150 0.9|fireflies 275 170 1|dragon 180 376 1.8","cave|mushrooms 55 384 0.9|mushrooms 310 384 1|dragon 180 376 1.8"]},
+ {"t":"“Shall I leave a light on?” asked Grandmother. “Just a small one,” said Ember. “And when I am asleep, you can let the dark come in.”","s":"cave|granny 235 376 1.9|dragon 95 378 1.3|flame 330 378 0.8"},
+ {"t":"So Ember curled up, with his tail around his toes. The cave was warm. The dark was soft. And everything was just right. Good night, Ember. Good night, dark.","s":"cave|dragoncurl 165 374 2|flame 310 376 0.9"}
  ]}
 ]}
