@@ -1,0 +1,197 @@
+/* Goodnight Stories: shows the pages, plays the recorded narrator, and follows the choices. */
+(async () => {
+const $ = id => document.getElementById(id);
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  home: ico('<path d="M4 11.500L12 4.500L20 11.500V19.500H4Z"/>'), back: ico('<path d="M15 5L8 12L15 19"/>'), next: ico('<path d="M9 5L16 12L9 19"/>'),
+  pause: ico('<path d="M8.500 6V18M15.500 6V18" stroke-width="4"/>'), play: ico('<path d="M8 5.500L18.500 12L8 18.500Z" fill="currentColor"/>'),
+  on: ico('<path d="M4 9.500V14.500H8L13 18.500V5.500L8 9.500ZM16.500 9.500Q18.500 12 16.500 14.500M19 7Q22.500 12 19 17"/>'), off: ico('<path d="M4 9.500V14.500H8L13 18.500V5.500L8 9.500ZM17 9.500L22 14.500M22 9.500L17 14.500"/>')
+};
+const PAGE_REST = 1.6, CHOICE_WAIT = 14;   // seconds: quiet after a page; how long a choice waits before the story picks
+
+const load = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+const [book, voice] = await Promise.all([load("stories.json"), load("voice.json")]);
+
+// ---- remembered setting ----
+let narrated = true;
+try { narrated = localStorage.getItem("goodnight-narrator") !== "off"; } catch (e) {}
+function showNarrator() { $("narrator").innerHTML = (narrated ? ICON.on : ICON.off) + (narrated ? "Narrator on" : "You read"); $("narrator").setAttribute("aria-pressed", narrated); }
+$("narrator").onclick = () => { narrated = !narrated; try { localStorage.setItem("goodnight-narrator", narrated ? "on" : "off"); } catch (e) {} showNarrator(); };
+
+// ---- sound ----
+let ac = null;
+const clips = new Map();
+const clipUrl = k => `audio/${k}.mp3?v=${voice[k].h}`;
+function wakeSound() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); }
+function clip(k) {
+  if (!clips.has(k)) {
+    if (clips.size > 8) clips.delete(clips.keys().next().value);
+    const p = fetch(clipUrl(k)).then(r => { if (!r.ok) throw new Error(k); return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b));
+    p.catch(() => clips.delete(k)); clips.set(k, p);
+  }
+  return clips.get(k);
+}
+const NOTES = [392, 440, 523.25, 587.33, 659.25, 783.99];
+function chime(n) {   // one soft music-box note
+  if (!ac || ac.state !== "running") return;
+  const t = ac.currentTime, g = ac.createGain(); g.connect(ac.destination);
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .02); g.gain.exponentialRampToValueAtTime(.0005, t + 1.800);
+  for (const [m, v] of [[1, 1], [2, .25]]) { const o = ac.createOscillator(), q = ac.createGain(); q.gain.value = v; o.frequency.value = NOTES[n % 6] * m; o.connect(q).connect(g); o.start(t); o.stop(t + 1.900); }
+}
+
+// ---- screen stays on during a story, and may switch off after it ----
+let lock = null, wantLock = false;
+async function keepAwake(on) {
+  wantLock = on;
+  try {
+    if (on && !lock && navigator.wakeLock) { const l = await navigator.wakeLock.request("screen"); l.addEventListener("release", () => { if (lock === l) lock = null; }); lock = l; if (!wantLock) l.release(); }
+    if (!on && lock) { lock.release(); lock = null; }
+  } catch (e) {}
+}
+
+// ---- the story: a trail of places visited, so that Back always works ----
+let story, trail = [], picks = {}, run = 0, src = null, paused = false, now = null;
+const at = () => trail[trail.length - 1];
+const asks = () => story.flow.map((s, i) => s.ask ? i : -1).filter(i => i >= 0);
+function page(p) {   // -> what to show and which recording to play (narrate.py makes the same names)
+  const s = story.flow[p.i], k = `${story.id}-${p.i}`;
+  if (p.side) { const q = s[p.side].p[p.j]; return { key: k + p.side + p.j, text: q.t, scene: q.s }; }
+  if (s.ask) return { key: k, text: s.ask, ask: s };
+  if (Array.isArray(s.t)) { const c = picks[asks()[s.on]] || "a", n = c === "b" ? 1 : 0; return { key: k + c, text: s.t[n], scene: s.s[n] }; }
+  return { key: k, text: s.t, scene: s.s };
+}
+function after(p) {
+  const s = story.flow[p.i];
+  if (s.ask && !p.side) return picks[p.i] ? { i: p.i, side: picks[p.i], j: 0 } : null;
+  if (p.side && p.j + 1 < s[p.side].p.length) return { i: p.i, side: p.side, j: p.j + 1 };
+  return p.i + 1 < story.flow.length ? { i: p.i + 1 } : null;
+}
+
+function drawScene(s) {
+  const old = [...$("stage").querySelectorAll(".scene")], d = document.createElement("div");
+  d.className = "scene"; d.innerHTML = Art.scene(s, story.sky); $("stage").prepend(d);
+  for (const o of old) $("stage").prepend(o);        // the new picture fades in on top of the old one
+  setTimeout(() => old.forEach(o => o.remove()), 950);
+}
+function setWords(text) {
+  const box = $("words"), p = document.createElement("p");
+  text.split(/\s+/).forEach(w => { const i = document.createElement("i"); i.textContent = w; p.append(i, " "); });
+  box.replaceChildren(p); box.classList.toggle("quiet", !narrated); box.scrollTop = 0;
+  let size = 24; do box.style.fontSize = --size + "px"; while (size > 17 && box.scrollHeight > box.clientHeight + 1);
+  return [...p.children];
+}
+
+async function show() {
+  const me = ++run, p = page(at()), v = voice[p.key];
+  stop(); setPaused(false);
+  // "friend" in a scene is whoever joined at the first choice
+  if (p.scene) drawScene(p.scene.replace(/friend/g, (story.friend || [])[picks[asks()[0]] === "b" ? 1 : 0]));
+  else if (!$("stage").querySelector(".scene")) drawScene(story.cover);
+  $("cards").hidden = !p.ask;
+  if (p.ask) $("cards").replaceChildren(...["a", "b"].map((c, n) => {
+    const b = document.createElement("button"); b.innerHTML = Art.icon(p.ask[c].i); b.append(p.ask[c].l);
+    b.style.setProperty("--sky", story.sky[1]); b.onclick = () => choose(c, n); return b;
+  }));
+  $("back").disabled = trail.length < 2; $("next").disabled = !!p.ask; $("pause").disabled = !narrated;
+  const spans = setWords(p.text);
+  now = null;
+  if (!narrated) return;
+  let sound = null;
+  try { sound = await clip(p.key); } catch (e) {}    // no recording to hand (first use without internet): the words still light up
+  if (me !== run) return;
+  const from = ac.currentTime + .5;
+  if (sound) { src = ac.createBufferSource(); src.buffer = sound; src.connect(ac.destination); src.start(from); }
+  // the two cards light up as the narrator names them: the last two questions in the line
+  const marks = p.ask ? spans.map((s, i) => /\?/.test(s.textContent) ? i : -1).filter(i => i >= 0).slice(-3) : [];
+  now = { me, from, v, spans, ask: p.ask, marks, said: -1 };
+  ahead();
+}
+function ahead() {   // fetch what may come next, so pages turn without a wait
+  const p = at(), s = story.flow[p.i];
+  const nexts = s.ask && !p.side ? ["a", "b"].map(side => ({ i: p.i, side, j: 0 })) : [after(p)].filter(Boolean);
+  nexts.forEach(n => clip(page(n).key).catch(() => {}));
+  if (!nexts.length) clip("goodnight").catch(() => {});
+}
+function tick() {
+  requestAnimationFrame(tick);
+  if (!now || paused || now.me !== run || !ac) return;
+  const t = ac.currentTime - now.from, { v, spans } = now;
+  let w = -1; while (w + 1 < v.t.length && v.t[w + 1] <= t) w++;
+  if (w !== now.said) {
+    spans.forEach((s, i) => { s.className = i < w ? "said" : i === w ? "now" : ""; }); now.said = w;
+    if (spans[w]) { const b = $("words"), y = spans[w].offsetTop - b.offsetTop; if (y > b.scrollTop + b.clientHeight - 60) b.scrollTop = y - 40; }
+  }
+  if (t > v.d) spans.forEach(s => { s.className = "said"; });
+  if (now.ask) {
+    const [q, a] = now.marks, n = t > v.d ? -1 : w > a ? 1 : w > q ? 0 : -1;
+    [...$("cards").children].forEach((c, i) => c.classList.toggle("named", i === n));
+    if (t > v.d + CHOICE_WAIT) { const n = Math.random() < .5 ? 0 : 1; choose("ab"[n], n); }
+  } else if (t > v.d + PAGE_REST) forward();
+}
+function stop() { if (src) { try { src.stop(); } catch (e) {} src = null; } now = null; }
+function choose(c, n) { if (!page(at()).ask) return; chime(n + 2); picks[at().i] = c; forward(); }
+function forward() { const n = after(at()); if (n) { trail.push(n); show(); } else if (!page(at()).ask) finish(); }
+function backward() { if (trail.length < 2) return; trail.pop(); if (page(at()).ask) delete picks[at().i]; show(); }
+function setPaused(on) {
+  paused = on; $("pause").innerHTML = on ? ICON.play : ICON.pause; $("pause").setAttribute("aria-label", on ? "Carry on" : "Pause");
+  $("resume").hidden = !on; $("stage").classList.toggle("paused", on);
+  if (ac) on ? ac.suspend() : ac.resume();
+}
+async function finish() {
+  const me = ++run; stop(); keepAwake(false); $("night").hidden = false;
+  if (!narrated) return;
+  try { const b = await clip("goodnight"); if (me !== run) return; src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(ac.currentTime + 2); } catch (e) {}
+}
+
+function begin(s) {
+  wakeSound(); story = s; trail = [{ i: 0 }]; picks = {};
+  $("home").hidden = true; $("player").hidden = false; $("night").hidden = true;
+  $("stage").querySelectorAll(".scene").forEach(x => x.remove());
+  keepAwake(true); show();
+}
+function open(s) { try { history.pushState({ story: 1 }, ""); } catch (e) {} begin(s); }
+function goHome() { run++; stop(); if (ac) ac.resume(); paused = false; keepAwake(false); $("player").hidden = true; $("home").hidden = false; }
+const leave = () => { if (history.state && history.state.story) history.back(); else goHome(); };
+addEventListener("popstate", goHome);   // the phone's own Back button
+
+// ---- buttons and taps ----
+$("shelf").replaceChildren(...book.stories.map(s => { const b = document.createElement("button"), t = document.createElement("span"); b.innerHTML = Art.scene(s.cover, s.sky, true); t.textContent = s.title; b.append(t); b.onclick = () => open(s); return b; }));
+$("toHome").innerHTML = ICON.home; $("back").innerHTML = ICON.back; $("next").innerHTML = ICON.next; $("resume").innerHTML = ICON.play;
+$("night").querySelector("svg").innerHTML = Art.things.moon("z");
+$("toHome").onclick = $("others").onclick = leave; $("again").onclick = () => begin(story);
+$("back").onclick = backward; $("next").onclick = forward;
+$("pause").onclick = () => setPaused(!paused); $("resume").onclick = () => setPaused(false);
+$("stage").addEventListener("pointerdown", e => {
+  if (e.target.closest("button,#cards")) return;
+  wakeSound();
+  const thing = e.target.closest(".thing"), box = $("stage").getBoundingClientRect(), s = document.createElement("div");
+  chime(thing ? thing.dataset.name.length + +thing.dataset.n : Math.floor((1 - (e.clientY - box.top) / box.height) * 6));
+  if (thing && !thing.classList.contains("hop")) { thing.classList.add("hop"); setTimeout(() => thing.classList.remove("hop"), 900); }
+  s.className = "spark"; s.style.left = e.clientX - box.left + "px"; s.style.top = e.clientY - box.top + "px";
+  s.innerHTML = '<svg viewBox="-12 -12 24 24"><path d="M0 -11Q1.500 -1.500 11 0Q1.500 1.500 0 11Q-1.500 1.500 -11 0Q-1.500 -1.500 0 -11Z" fill="#f8e3a4"/></svg>';
+  $("stage").append(s); setTimeout(() => s.remove(), 1300);
+});
+document.addEventListener("visibilitychange", () => {
+  if ($("player").hidden || !$("night").hidden) return;
+  if (document.hidden) { if (narrated) setPaused(true); } else keepAwake(true);
+});
+addEventListener("contextmenu", e => e.preventDefault());
+showNarrator(); requestAnimationFrame(tick);
+
+// ---- works without internet: keep every recording on the phone ----
+if (!("serviceWorker" in navigator) || !("caches" in window)) return;
+try {
+  const had = !!(await navigator.serviceWorker.getRegistration())?.active;
+  await navigator.serviceWorker.register("sw.js", { scope: "./" });
+  let fresh = false;   // a new version arrived: show it, but never in the middle of a story
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (had && !fresh && $("player").hidden) { fresh = true; location.reload(); } });
+  if (navigator.storage?.persist) navigator.storage.persist();
+  const box = await caches.open("goodnight-voice"), want = Object.keys(voice).map(k => new URL(clipUrl(k), location).href);
+  const have = new Set((await box.keys()).map(r => r.url)), missing = want.filter(u => !have.has(u));
+  let left = missing.length;
+  const say = () => { $("saved").textContent = left ? `Saving stories to this phone: ${want.length - left} of ${want.length}` : "All stories saved. They work without internet."; };
+  say();
+  await Promise.all([0, 1, 2].map(async () => { for (let u; u = missing.shift();) { await box.add(u); left--; say(); } }));
+  for (const r of await box.keys()) if (!want.includes(r.url)) await box.delete(r);
+} catch (e) { if ($("saved").textContent.startsWith("Saving")) $("saved").textContent = "Some stories aren't saved yet. Open this again with internet."; }
+})();

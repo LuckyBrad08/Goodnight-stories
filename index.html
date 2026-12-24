@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Goodnight Stories</title>
+<meta name="claude:search" content="Interactive bedtime story app for young children. A recorded narrator reads six illustrated night-time stories while each word lights up. The child taps the pictures and makes two picture choices in each story, and every path ends with the characters asleep. Dusky, softly coloured storybook art for a phone held upright.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1b2427">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home">
+  <header>
+    <h1>Goodnight Stories</h1>
+    <button id="narrator" aria-pressed="true"></button>
+  </header>
+  <div id="shelf"></div>
+  <p id="saved" role="status"></p>
+</main>
+<main id="player" hidden>
+  <div id="stage"><div id="cards" hidden></div><button id="resume" hidden aria-label="Carry on"></button></div>
+  <div id="words"></div>
+  <nav>
+    <button id="toHome" aria-label="All stories"></button>
+    <button id="back" aria-label="Page before"></button>
+    <button id="pause" aria-label="Pause"></button>
+    <button id="next" aria-label="Next page"></button>
+  </nav>
+  <div id="night" hidden>
+    <svg viewBox="-70 -70 140 140" aria-hidden="true"></svg>
+    <h2>Good night</h2>
+    <div><button id="again">Same story again</button><button id="others">All stories</button></div>
+  </div>
+</main>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

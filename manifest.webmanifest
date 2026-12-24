@@ -1,0 +1,16 @@
+{
+  "name": "Goodnight Stories",
+  "short_name": "Goodnight",
+  "description": "Bedtime stories with a narrator, pictures and choices",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#1b2427",
+  "theme_color": "#1b2427",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

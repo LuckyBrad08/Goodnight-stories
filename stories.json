@@ -1,0 +1,159 @@
+{
+"goodnight": "Good night. Sleep tight, and sweet dreams.",
+"stories": [
+{"id":"moon","title":"The Moon's Blanket","sky":["#12343b","#3d7371"],"cover":"hill|moon:c 262 150 1.05|fox 135 374 1.6",
+ "flow":[
+ {"t":"One quiet night, a little fox called Fern looked up at the sky. The moon was shivering. Shiver, shiver, went the moon.","s":"hill|moon:c 265 95 1.1|fox 120 370 1.5"},
+ {"t":"“What is the matter, Moon?” asked Fern. “I have lost my blanket,” said the moon. “My soft, white, cloudy blanket. The wind blew it away, and now I am cold.”","s":"hill|moon:c 180 120 1.7|fox 90 372 1.1"},
+ {"t":"“Don't worry,” said Fern. “I will find it for you.” And off she went, on her four soft paws, through the long, whispering grass.","s":"grass|moon:c 300 70 0.7|fox 175 360 1.6"},
+ {"ask":"Who should Fern ask for help? Wise Owl, up in the tree? Or Frog, down by the pond?",
+  "a":{"l":"Owl in the tree","i":"owl","p":[
+   {"t":"Fern walked to the tall, tall tree. “Owl, have you seen a blanket?” Owl opened one round eye, and then the other. “I saw something white float by,” said Owl. “It was as quiet as a feather.”","s":"tree|owl 235 215 1.1|fox 90 372 1.2"},
+   {"t":"“It went over the hill,” said Owl. “Follow the brightest star.” “Thank you, Owl,” said Fern. And Owl tucked his head under his wing, and went back to sleep.","s":"tree|star 80 80 0.6|owl:z 235 215 1.1|fox 90 372 1.2"}]},
+  "b":{"l":"Frog by the pond","i":"frog","p":[
+   {"t":"Fern walked down to the still, dark pond. “Frog, have you seen a blanket?” Frog was sitting on a lily pad. “I saw something white in the water,” said Frog. “But when I looked up, it was in the sky!”","s":"pond|frog 240 318 1.1|fox 80 372 1.2"},
+   {"t":"“It went over the hill,” said Frog. “Follow the brightest star.” “Thank you, Frog,” said Fern. And Frog gave one big yawn, and closed his eyes.","s":"pond|star 80 80 0.6|frog:z 240 318 1.1|fox 80 372 1.2"}]}},
+ {"t":"Fern followed the brightest star, up the hill, and up, and up. And there, at the very top, caught on a little bush, was the moon's soft, white blanket.","s":"hill|star 180 70 0.8|blanket 240 345 1|fox 105 372 1.3"},
+ {"t":"She touched it with her nose. It was as light as a breath, and as warm as toast. But the moon was so very high. How could Fern send it back up?","s":"hill|moon:c 290 70 0.7|blanket 225 350 1.1|fox 105 372 1.4"},
+ {"ask":"How should the blanket go up to the moon? On a kite? Or with balloons?",
+  "a":{"l":"On a kite","i":"kite","p":[
+   {"t":"Fern tied the blanket to a little red kite. She held the string, and waited for the wind. Whoosh, went the wind, very softly. And up went the kite.","s":"hill|kite 240 170 1.1|blanket 240 250 0.7|fox 100 372 1.3"},
+   {"t":"Up past the treetops. Up past the sleeping birds. Up past the clouds. All the way to the moon.","s":"clouds|moon:c 270 110 1.2|kite 130 210 1|blanket 130 290 0.7"}]},
+  "b":{"l":"With balloons","i":"balloons","p":[
+   {"t":"Fern tied the blanket to three round balloons. One, two, three. She held them tight, and then she let them go. And up went the balloons, as slow as can be.","s":"hill|balloons 240 240 1.2|blanket 240 270 0.7|fox 100 372 1.3"},
+   {"t":"Up past the treetops. Up past the sleeping birds. Up past the clouds. All the way to the moon.","s":"clouds|moon:c 275 110 1.2|balloons 125 250 1|blanket 125 285 0.7"}]}},
+ {"t":"The moon wrapped the blanket all around, and smiled. “Oh, thank you, Fern,” said the moon. “Now I am warm.” And the moon glowed a soft, golden glow, over all the hills.","s":"clouds|moon:b 180 200 2.2"},
+ {"on":0,"t":["Fern walked home under the golden light. She passed the tall, tall tree, where Owl was fast asleep. “Good night, Owl,” she whispered.","Fern walked home under the golden light. She passed the still, dark pond, where Frog was fast asleep. “Good night, Frog,” she whispered."],"s":["tree|moon:b 80 80 0.8|owl:z 235 215 1.1|fox 90 372 1.2","pond|moon:b 290 80 0.8|frog:z 240 318 1.1|fox 80 372 1.2"]},
+ {"t":"Then Fern curled up in her cosy den, with her tail around her nose. She was warm. The moon was warm. And everything was quiet. Good night, Fern. Good night, Moon.","s":"hill|moon:b 270 95 1.2|foxcurl 160 372 1.6"}
+ ]},
+
+{"id":"train","title":"The Sleepy Train","friend":["rabbit","seal"],"sky":["#33283f","#96616a"],"cover":"rails|moon:z 285 75 0.7|train 185 362 1.35",
+ "flow":[
+ {"t":"When the sun goes down, and the lamps come on, a little red train wakes up. It is the Sleepy Train. It takes everyone home to bed.","s":"rails|moon 280 80 0.8|train 185 362 1.3"},
+ {"t":"Clickety clack, clickety clack. The train rolled softly through the dark. At the first stop, a big brown bear was waiting, with a pillow under his arm. “All aboard,” said the train.","s":"rails|bear 285 358 1.1|train 125 362 1"},
+ {"t":"Bear climbed in, and sat down with a sigh. Clickety clack, clickety clack. There was room for some more sleepy friends.","s":"rails|moon 70 80 0.6|train:b 185 362 1.3"},
+ {"ask":"Where should the train stop next? In the forest? Or by the sea?",
+  "a":{"l":"In the forest","i":"rabbit","p":[
+   {"t":"The train stopped in the forest, where the trees were tall and still. Two little rabbits came hopping out of the ferns. Hop, hop, hop. “Is there room for us?” they asked.","s":"forest|rabbit 100 368 1.1|rabbit 180 374 0.9|train 330 340 0.7"},
+   {"t":"“Of course there is,” said the train. The rabbits snuggled up next to Bear, one on each side. He was very big, and very soft.","s":"carriage|bear 180 366 1.7|rabbit 75 366 1.1|rabbit 285 366 1.1"}]},
+  "b":{"l":"By the sea","i":"seal","p":[
+   {"t":"The train stopped by the sea, where the waves said hush, hush. Two little seals came sliding over the sand. Flip, flop, flip, flop. “Is there room for us?” they asked.","s":"shore|seal 95 366 1|seal 200 374 0.85|train 330 340 0.7"},
+   {"t":"“Of course there is,” said the train. The seals snuggled up next to Bear, one on each side. He was very big, and very soft.","s":"carriage|bear 180 366 1.7|seal 78 366 1|seal 290 366 1"}]}},
+ {"t":"Clickety clack, clickety clack. The train went slowly up the hill, and slowly down the other side. Outside the window, the stars went by, one by one by one.","s":"rails|star 80 90 0.6|star 190 60 0.45|star 290 120 0.55|train:b 185 362 1.2"},
+ {"t":"Bear yawned a big, slow yawn. The little ones yawned two small yawns. Even the train yawned. “Let us have something quiet to listen to,” said the train.","s":"carriage|bear:z 180 366 1.7|friend:z 75 366 1.1|friend:z 285 366 1.1"},
+ {"ask":"What should they listen to? The soft rain? Or a little song?",
+  "a":{"l":"The soft rain","i":"rain","p":[
+   {"t":"So the train called to the clouds, and the clouds sent down a little rain. Pitter, patter, pitter, patter, on the roof. It was warm and dry inside.","s":"rails|rain 90 130 1.2|rain 270 100 1.4|train:b 185 362 1.3"},
+   {"t":"Pitter, patter, went the rain. Slower and slower. Softer and softer. And one by one, all the sleepy friends closed their eyes.","s":"carriage|drops 0 0 1|bear:z 180 366 1.7|friend:z 75 366 1.1|friend:z 285 366 1.1"}]},
+  "b":{"l":"A little song","i":"notes","p":[
+   {"t":"So the train hummed a little song. It was a low and gentle song, about the hills, and the stars, and going home. Hmm, hmm, hmm, hummed the train.","s":"rails|notes 90 190 1.1|notes 260 150 1.3|train:b 185 362 1.3"},
+   {"t":"The song went slower and slower. Softer and softer. And one by one, all the sleepy friends closed their eyes.","s":"carriage|notes 180 110 1|bear:z 180 366 1.7|friend:z 75 366 1.1|friend:z 285 366 1.1"}]}},
+ {"on":0,"t":["The train stopped at every house. It stopped at the rabbits' burrow, and two little rabbits were tucked into bed. “Good night, rabbits,” said the train.","The train stopped at every house. It stopped at the seals' cosy cave, and two little seals were tucked into bed. “Good night, seals,” said the train."],"s":["forest|moon:z 280 80 0.8|rabbit:z 120 370 1.3|rabbit:z 230 374 1.1","shore|moon:z 280 80 0.8|seal:z 105 370 1.2|seal:z 255 374 1"]},
+ {"t":"It stopped at Bear's house, and Bear lay down on his own soft pillow. “Good night, Bear,” said the train.","s":"room|bear:z 180 372 1.8"},
+ {"t":"Then the little red train rolled home. Clickety clack. Clickety. Clack. It turned off its lamp, and closed its eyes. Everyone was home. Good night, Sleepy Train.","s":"rails|moon:z 280 80 0.9|train:z 185 362 1.4"}
+ ]},
+
+{"id":"whale","title":"The Whale's Lullaby","sky":["#0d3a4d","#2f7d86"],"cover":"sea|whale 185 285 1.5|lantern 285 150 0.6",
+ "flow":[
+ {"t":"Deep down in the big blue sea, there lived a little whale called Nell. It was bedtime. But Nell was wide awake.","s":"sea|whale 180 270 1.5"},
+ {"t":"She tried lying on her left side. She tried lying on her right side. She tried lying upside down. That was silly, and it made her giggle.","s":"sea|whale:u 180 250 1.4"},
+ {"t":"“I need a lullaby,” said Nell. “But I don't know one.” So she swished her tail, and swam off slowly to find a lullaby.","s":"sea|bubbles 300 160 1|whale 150 260 1.2"},
+ {"ask":"Who should Nell ask? Old Turtle? Or the little lantern fish?",
+  "a":{"l":"Old Turtle","i":"turtle","p":[
+   {"t":"Old Turtle was drifting along, as slow as slow can be. “Do you know a lullaby?” asked Nell. “I do,” said Turtle. “It is the sound of breathing. Listen. In, and out. In, and out.”","s":"sea|turtle 235 200 1.2|whale 110 330 0.9"},
+   {"t":"So Nell breathed in, very slowly. And Nell breathed out, very slowly. You can do it too. In. And out. In. And out.","s":"sea|turtle:z 270 130 0.9|bubbles 90 130 1|whale:z 180 300 1.4"}]},
+  "b":{"l":"Lantern Fish","i":"lantern","p":[
+   {"t":"The lantern fish was swimming in the dark, with a tiny golden light. “Do you know a lullaby?” asked Nell. “I do,” said the fish. “It is made of light. Watch. Bright, and dim. Bright, and dim.”","s":"sea|lantern 245 190 1.4|whale 110 330 0.9"},
+   {"t":"So Nell watched the little light, glowing and fading. You can close your eyes, and see it too. Bright. And dim. Bright. And dim.","s":"sea|lantern 270 130 1.1|whale:z 180 300 1.4"}]}},
+ {"t":"“That is lovely,” said Nell. “I feel a little bit sleepy now.” She gave a big, bubbly yawn. The bubbles went up, and up, and up.","s":"sea|bubbles 120 140 1.2|bubbles 270 190 0.9|whale:z 180 310 1.4"},
+ {"t":"“Now I need the right place to sleep,” said Nell. “Somewhere soft. Somewhere quiet.” She looked all around the big blue sea.","s":"sea|whale 180 270 1.5"},
+ {"ask":"Where should Nell sleep? In the soft seaweed? Or up near the stars?",
+  "a":{"l":"In the seaweed","i":"weed","p":[
+   {"t":"Nell swam down to the soft green seaweed. It swayed to the left. It swayed to the right. It tickled her tummy, and then it held her gently, like a hug.","s":"sea|weed 70 395 1.5|weed 290 395 1.6|whale 180 330 1.3"},
+   {"t":"To the left, and to the right, went the seaweed. To the left, and to the right, went Nell.","s":"sea|weed 60 395 1.7|whale:z 180 335 1.3|weed 250 398 1.2|weed 320 395 1.6"}]},
+  "b":{"l":"Near the stars","i":"star","p":[
+   {"t":"Nell swam up, and up, to the very top of the sea. The night was cool and clear. And all the stars were shining down on her.","s":"waves|star 90 70 0.6|star 200 50 0.45|star 290 100 0.6|whale 180 300 1.4"},
+   {"t":"The little waves rocked her, to and fro. To and fro, went the waves. To and fro, went Nell.","s":"waves|moon:z 270 80 0.9|star 90 70 0.5|whale:z 180 300 1.4"}]}},
+ {"on":0,"t":["Then Nell began to hum. It was a new lullaby, all her own. It was as slow as breathing, in, and out. All through the sea, the little fishes listened.","Then Nell began to hum. It was a new lullaby, all her own. It was as soft as a tiny light, bright, and dim. All through the sea, the little fishes listened."],"s":["sea|notes 260 130 1.2|turtle:z 80 130 0.7|whale:z 170 290 1.4","sea|notes 260 130 1.2|lantern 85 130 0.8|whale:z 170 290 1.4"]},
+ {"t":"The crabs fell asleep. The sea horses fell asleep. Every little fish, in every little cave, fell fast asleep.","s":"sea|weed 60 395 1.2|fish:z 110 200 1|fish:z 250 260 1.2|fish:z 150 330 0.9|weed 300 395 1.4"},
+ {"t":"And at the end of the song, there was one more sleeper. Her eyes were closed. Her tail was still. Good night, Nell. Good night, big blue sea.","s":"sea|bubbles 280 120 0.6|whale:z 180 290 1.7"}
+ ]},
+
+{"id":"star","title":"The Star in the Garden","sky":["#1f3a34","#6d8a63"],"cover":"garden|star 235 200 1.2|child 120 374 1.5",
+ "flow":[
+ {"t":"One warm evening, Zuri looked out of her window. Something was glowing in the garden, down between the flowers.","s":"room|child 130 374 1.7"},
+ {"t":"She tiptoed outside in her slippers. And there, under a leaf, sat a tiny star. “Hello,” said the star. “I was twinkling so hard, I fell out of the sky.”","s":"garden|child 105 374 1.4|star 240 330 0.9"},
+ {"t":"“Oh dear,” said Zuri. “Are you hurt?” “No,” said the star. “I landed on something soft. But I am a little bit cold.”","s":"garden|star 180 270 2"},
+ {"ask":"How can Zuri keep the star warm? In a woolly mitten? Or in a little teapot?",
+  "a":{"l":"A woolly mitten","i":"mitten","p":[
+   {"t":"Zuri fetched her red woolly mitten. The star climbed in, one point at a time. Wriggle, wriggle, wriggle. Soon, only the top of the star was peeping out.","s":"garden|mitten 235 370 1.4|child 100 374 1.4"},
+   {"t":"“This is the cosiest place in the whole world,” said the star. And the mitten began to glow, as warm and red as a little lamp.","s":"garden|mitten 180 360 2.2"}]},
+  "b":{"l":"A little teapot","i":"teapot","p":[
+   {"t":"Zuri fetched her little blue teapot. The star climbed in, one point at a time. Wriggle, wriggle, plop. Soon, a soft light was shining out of the spout.","s":"garden|teapot 240 372 1.3|child 95 374 1.4"},
+   {"t":"“This is the cosiest place in the whole world,” said the star. And the teapot began to glow, as round and bright as a little moon.","s":"garden|teapot 180 360 2.1"}]}},
+ {"t":"Zuri and the star sat together on the grass. They listened to the crickets. They counted the lights in the sky. One, two, three, four, five.","s":"garden|star 70 60 0.35|star 130 100 0.4|star 200 50 0.35|star 260 95 0.4|star 315 55 0.35|child 130 374 1.5|star 245 368 0.8"},
+ {"t":"Then the star pointed. “Look, there is a gap, right there. That is my place.” It gave a small yawn. “I think it is time for me to go home to bed.”","s":"garden|child 100 374 1.3|star:z 230 330 1.3"},
+ {"ask":"How should the star go home? Up a very long ladder? Or with the gentle moths?",
+  "a":{"l":"A long ladder","i":"ladder","p":[
+   {"t":"Zuri found the longest ladder in the world. She held it very still. And up went the star, one step, and another step, and another step.","s":"garden|ladder 235 374 1.7|star 235 190 0.7|child 105 374 1.4"},
+   {"t":"Higher than the roof. Higher than the trees. Higher than the clouds. “Nearly there,” called the star, in a tiny, sleepy voice.","s":"clouds|ladder 180 420 2.2|star:z 180 120 1"}]},
+  "b":{"l":"Gentle moths","i":"moth","p":[
+   {"t":"Zuri whistled very softly, and the moths came. They had wings like velvet. They picked up the star, as gently as anything, and up they flew.","s":"garden|moth 180 170 0.9|moth 290 170 0.9|star 235 220 0.8|child 100 374 1.4"},
+   {"t":"Higher than the roof. Higher than the trees. Higher than the clouds. “Nearly there,” called the star, in a tiny, sleepy voice.","s":"clouds|moth 95 170 1|moth 265 150 1|star:z 180 200 1.1"}]}},
+ {"t":"And then, pop. The star was back in its very own place. It twinkled once, to say thank you. It twinkled twice, to say good night.","s":"clouds|star 180 170 1.8"},
+ {"on":0,"t":["Zuri went back inside, and climbed into bed. She put the red woolly mitten next to her pillow. It was still a little bit warm.","Zuri went back inside, and climbed into bed. She put the little blue teapot next to her bed. It was still a little bit warm."],"s":["room|mitten:e 270 372 1|child 130 374 1.6","room|teapot 275 372 0.9|child 130 374 1.6"]},
+ {"t":"Outside the window, one tiny star was shining, just for her. Zuri closed her eyes. The star closed its eyes. Good night, Zuri. Good night, little star.","s":"room|star:z 272 105 0.6|bed 180 376 1.7"}
+ ]},
+
+{"id":"bear","title":"Bear Is Not Tired","sky":["#26304a","#8296ab"],"cover":"forest|moon 285 80 0.7|bear 180 376 2",
+ "flow":[
+ {"t":"It was bedtime in the forest. But Bear was not tired. “I am not tired at all,” said Bear. And then he yawned.","s":"forest|moon 285 80 0.8|bear 180 374 1.9"},
+ {"t":"“That was not a yawn,” said Bear. “My mouth was just stretching.” And he went out for a walk, to find somebody to play with.","s":"forest|bear 150 374 1.6"},
+ {"t":"Thump, thump, thump, went Bear's big feet. The moon was up. The birds were quiet. The whole forest was getting ready for bed.","s":"forest|moon 280 80 1|bird:z 90 130 0.9|bird:z 130 134 0.8|bear 220 374 1.3"},
+ {"ask":"Who should Bear visit? Rabbit, in her burrow? Or Hedgehog, in his leaves?",
+  "a":{"l":"Visit Rabbit","i":"rabbit","p":[
+   {"t":"Bear knocked on Rabbit's little door. “Will you play with me?” asked Bear. “I am brushing my teeth,” said Rabbit. “Up and down, and round and round.” That looked like fun, so Bear brushed his teeth too.","s":"forest|rabbit 100 374 1.5|bear 245 374 1.5"},
+   {"t":"“Now we can play,” said Bear. But Rabbit was already in her bed, with her long ears folded over her eyes. “Good night, Bear,” she said.","s":"room|rabbit:z 180 374 2"}]},
+  "b":{"l":"Visit Hedgehog","i":"hedgehog","p":[
+   {"t":"Bear bent down by Hedgehog's pile of leaves. “Will you play with me?” asked Bear. “I am washing my face,” said Hedgehog. “Splish, splash, and pat it dry.” That looked like fun, so Bear washed his face too.","s":"forest|hedgehog 95 374 1.4|bear 245 374 1.5"},
+   {"t":"“Now we can play,” said Bear. But Hedgehog was already curled up in his leaves, as round as a ball. “Good night, Bear,” he said.","s":"forest|hedgehog:z 180 370 2.1"}]}},
+ {"t":"Bear sat down on a mossy log. He yawned again. It was a very big yawn. “That was not a yawn,” said Bear. “I was just letting some air in.”","s":"forest|moon 70 80 0.7|bear:z 190 372 1.9"},
+ {"t":"His eyes were a little bit heavy. His feet were a little bit heavy. “I am still not tired,” said Bear. “But perhaps I will go home, and do something quiet.”","s":"forest|moon 290 75 0.8|bear 130 374 1.5"},
+ {"ask":"What quiet thing should Bear do? Look at a book? Or have a warm drink?",
+  "a":{"l":"Look at a book","i":"book","p":[
+   {"t":"Bear found his favourite book. It was about a bear who went to sleep. He turned one page. He turned another page. The bear in the book looked very comfortable.","s":"room|bear 180 374 1.8|book 180 372 1.1"},
+   {"t":"“I will just lie down,” said Bear, “to see the pictures better.” And the book rested softly on his big, round tummy. Up and down. Up and down.","s":"room|bear:z 180 374 1.9|book 180 370 0.8"}]},
+  "b":{"l":"Have a warm drink","i":"cup","p":[
+   {"t":"Bear warmed some milk, with a tiny spoon of honey. He took one sip. He took another sip. He could feel it, all the way down to his toes.","s":"room|bear 160 374 1.8|cup 285 372 1.1"},
+   {"t":"“I will just lie down,” said Bear, “so the milk can get comfortable.” And his big, round tummy went up and down. Up and down.","s":"room|bear:z 160 374 1.9|cup 290 372 0.9"}]}},
+ {"on":0,"t":["Bear pulled up his blanket. He thought about Rabbit, with her ears over her eyes. He thought about his clean, shiny teeth.","Bear pulled up his blanket. He thought about Hedgehog, as round as a ball. He thought about his clean, soft face."],"s":["room|rabbit:z 285 374 0.9|bear:z 145 374 1.7","room|hedgehog:z 285 374 0.9|bear:z 145 374 1.7"]},
+ {"t":"“I am not tired,” whispered Bear. “I am not. I am. I am a little bit tired.” And he smiled, because it felt so nice to say it.","s":"room|bear 180 374 2.1"},
+ {"t":"His nose was sleepy. His paws were sleepy. His ears were sleepy. And then, very quietly, Bear began to snore. Good night, Bear.","s":"room|bear:z 180 374 2.2"}
+ ]},
+
+{"id":"baker","title":"The Dream Baker","sky":["#3b2a22","#a57a4c"],"cover":"kitchen|mouse 125 372 1.7|bun 260 372 1.2",
+ "flow":[
+ {"t":"At the end of a little street, there is a very small bakery. It opens only at night. And the baker is a mouse called Pim.","s":"street|moon 280 75 0.8|mouse 180 376 1.4"},
+ {"t":"Pim does not bake bread. Pim does not bake cakes. Pim bakes dreams. They are round and golden, and they smell like something nice you can almost remember.","s":"kitchen|mouse 105 372 1.6|bun 225 372 1|bun 300 372 0.9"},
+ {"t":"Tonight, Pim had one more dream to bake. He put on his apron. He took out his biggest bowl. Stir, stir, stir, went Pim's spoon.","s":"kitchen|mouse 110 372 1.7|bowl 245 372 1.4"},
+ {"ask":"What kind of dream should Pim bake? A flying dream? Or a swimming dream?",
+  "a":{"l":"A flying dream","i":"bird","p":[
+   {"t":"Pim added a soft white feather, and a spoonful of cloud. “This is for flying,” he said. The dream grew lighter and lighter, until it nearly floated out of the bowl.","s":"kitchen|bird 245 200 1.1|mouse 110 372 1.7|bowl 245 372 1.4"},
+   {"t":"If you have this dream, you can float over the rooftops, and over the trees. The wind is warm, and it carries you gently, wherever you want to go.","s":"clouds|bird 95 130 1|bird 255 200 1.4|moon 285 70 0.7"}]},
+  "b":{"l":"A swimming dream","i":"fish","p":[
+   {"t":"Pim added a drop of blue sea, and one tiny shell. “This is for swimming,” he said. The dream went swish, swish, all around the inside of the bowl.","s":"kitchen|fish 245 220 1|mouse 110 372 1.7|bowl 245 372 1.4"},
+   {"t":"If you have this dream, you can glide through warm, blue water. The fish swim beside you, and the sea carries you gently, wherever you want to go.","s":"sea|fish 100 150 1.2|fish 255 220 1.4|fish 130 300 1|weed 310 395 1.3"}]}},
+ {"t":"Pim put the dream into the oven. The oven glowed orange. Tick, tock, went the clock. Pim sat down on a little stool, and waited, with his paws in his lap.","s":"kitchen|oven 250 376 1.5|mouse 95 374 1.3"},
+ {"t":"Then, ding. Out came the dream, puffy and warm. “It is nearly ready,” said Pim. “It only needs one more thing.”","s":"kitchen|mouse 95 372 1.5|bun 240 370 1.9"},
+ {"ask":"What should go on top? A drizzle of honey? Or a sprinkle of stars?",
+  "a":{"l":"Golden honey","i":"honey","p":[
+   {"t":"Pim let the honey run off the spoon. Slowly, slowly, slowly. It made a shiny, golden swirl. “Honey makes a dream sweet,” said Pim.","s":"kitchen|honey 90 372 1.3|bun:h 225 370 2"},
+   {"t":"He blew on it, very gently, to cool it down. Then he wrapped it in soft paper, and tied it with a string.","s":"kitchen|mouse 105 372 1.6|parcel 245 372 1.5"}]},
+  "b":{"l":"Little stars","i":"star","p":[
+   {"t":"Pim shook the jar, very gently. Down came the tiny stars. Tinkle, tinkle, tinkle. “Stars make a dream shine,” said Pim.","s":"kitchen|star 170 130 0.5|star 230 170 0.45|star 285 125 0.5|bun:s 225 370 2"},
+   {"t":"He blew on it, very gently, to cool it down. Then he wrapped it in soft paper, and tied it with a string.","s":"kitchen|mouse 105 372 1.6|parcel 245 372 1.5"}]}},
+ {"t":"Pim put on his little coat, and walked down the quiet street. Pat, pat, pat, went his feet. All the windows were dark, except for one.","s":"street|moon 290 70 0.7|mouse 110 376 1.4|parcel 180 376 0.7"},
+ {"on":0,"t":["He climbed up to the window, and he put the dream under a pillow. “One flying dream,” whispered Pim. “As light as a feather.”","He climbed up to the window, and he put the dream under a pillow. “One swimming dream,” whispered Pim. “As blue as the sea.”"],"s":["room|bed 165 376 1.6|mouse 315 376 0.8","room|bed 165 376 1.6|mouse 315 376 0.8"]},
+ {"t":"And do you know whose pillow it was? It was yours. So close your eyes, and see if you can find it. Good night, Pim. Good night, you.","s":"room|moon:z 272 105 0.55|bed 180 376 1.8"}
+ ]}
+]}
