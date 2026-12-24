@@ -7,7 +7,7 @@ const ICON = {
   pause: ico('<path d="M8.500 6V18M15.500 6V18" stroke-width="4"/>'), play: ico('<path d="M8 5.500L18.500 12L8 18.500Z" fill="currentColor"/>'),
   on: ico('<path d="M4 9.500V14.500H8L13 18.500V5.500L8 9.500ZM16.500 9.500Q18.500 12 16.500 14.500M19 7Q22.500 12 19 17"/>'), off: ico('<path d="M4 9.500V14.500H8L13 18.500V5.500L8 9.500ZM17 9.500L22 14.500M22 9.500L17 14.500"/>')
 };
-const PAGE_REST = 1.6, CHOICE_WAIT = 14;   // seconds: quiet after a page; how long a choice waits before the story picks
+const PAGE_REST = 1.6, CHOICE_WAIT = 14, BETWEEN = 8, MOST = 3;   // seconds: quiet after a page; how long a choice waits before the story picks; between two stories. Most stories in a row
 
 const load = f => fetch(f).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
 const [book, voice] = await Promise.all([load("stories.json"), load("voice.json")]);
@@ -24,6 +24,14 @@ try { progress = JSON.parse(localStorage.getItem("goodnight-chapters")) || {}; }
 const keep = () => { try { localStorage.setItem("goodnight-chapters", JSON.stringify(progress)); } catch (e) {} };
 const far = s => progress[s.id] || (progress[s.id] = { done: 0, picks: {} });
 let serial = null;   // the chapter story that is open, if any
+// the chapter to read next: the first unread one or, once all are read, round again from the first
+const upNext = s => { const f = far(s); return f.done < s.chapters.length ? f.done : f.again || 0; };
+
+// ---- a few stories in a row ----
+let picking = null;   // the stories tapped so far, while choosing
+let row = null;       // { items: [{ s: story or chapter, serial }], at: 0 } while playing them
+let nextAt = 0;       // when the next story starts by itself
+const more = () => row && row.items[row.at + 1];
 
 // ---- sound ----
 let ac = null;
@@ -122,10 +130,11 @@ function ahead() {   // fetch what may come next, so pages turn without a wait
   const p = at(), s = story.flow[p.i];
   const nexts = s.ask && !p.side ? ["a", "b"].map(side => ({ i: p.i, side, j: 0 })) : [after(p)].filter(Boolean);
   nexts.forEach(n => clip(page(n).key).catch(() => {}));
-  if (!nexts.length) clip("goodnight").catch(() => {});
+  if (!nexts.length) clip(more() ? more().s.id + "-0" : "goodnight").catch(() => {});
 }
 function tick() {
   requestAnimationFrame(tick);
+  if (nextAt && performance.now() > nextAt) playRow(row.at + 1);
   if (!now || paused || now.me !== run || !ac) return;
   const t = ac.currentTime - now.from, { v, spans } = now;
   let w = -1; while (w + 1 < v.t.length && v.t[w + 1] <= t) w++;
@@ -149,22 +158,34 @@ function setPaused(on) {
   $("resume").hidden = !on; $("stage").classList.toggle("paused", on);
   if (ac) on ? ac.suspend() : ac.resume();
 }
-async function finish() {
-  const me = ++run; stop(); keepAwake(false); $("night").hidden = false;
-  let next = null;
-  if (serial) { const n = serial.chapters.indexOf(story) + 1; far(serial).done = Math.max(far(serial).done, n); keep(); next = serial.chapters[n]; }
-  $("tomorrow").textContent = next ? "Tomorrow night: " + next.title : ""; $("again").textContent = serial ? "Read it again" : "Same story again"; $("others").textContent = serial ? "All chapters" : "All stories";
+function finish() {
+  if (serial) { const n = serial.chapters.indexOf(story) + 1, f = far(serial); f.done = Math.max(f.done, n); f.again = n % serial.chapters.length; keep(); }
+  if (more()) between(); else goodNight();
+}
+function between() {   // a quiet moment, then the next story of the row
+  run++; stop(); chime(2);
+  const { s, serial: whole } = more();
+  $("nextCover").innerHTML = Art.scene(s.cover, s.sky, true); $("nextCount").textContent = `Story ${row.at + 2} of ${row.items.length}`;
+  $("nextTitle").textContent = whole ? `${whole.title}: ${s.title}` : s.title;
+  $("between").hidden = false; nextAt = narrated ? performance.now() + BETWEEN * 1000 : 0;   // when you read, it waits for you
+}
+async function goodNight() {
+  const me = ++run; stop(); keepAwake(false); nextAt = 0; $("between").hidden = true; $("night").hidden = false;
+  const read = row ? row.items.slice(0, row.at + 1).find(x => x.serial) : serial && { s: story, serial }, next = read && read.serial.chapters[read.serial.chapters.indexOf(read.s) + 1];
+  $("tomorrow").textContent = next ? "Tomorrow night: " + next.title : "";
+  $("again").textContent = row ? "Same stories again" : serial ? "Read it again" : "Same story again"; $("others").textContent = serial && !row ? "All chapters" : "All stories";
   if (!narrated) return;
   try { const b = await clip("goodnight"); if (me !== run) return; src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(ac.currentTime + 2); } catch (e) {}
 }
 
 function begin(s) {
   wakeSound(); story = s; trail = [{ i: 0 }]; picks = {};
-  $("home").hidden = $("chapters").hidden = true; $("player").hidden = false; $("night").hidden = true;
+  $("home").hidden = $("chapters").hidden = true; $("player").hidden = false; $("night").hidden = $("between").hidden = true; nextAt = 0;
   $("stage").querySelectorAll(".scene").forEach(x => x.remove());
   keepAwake(true); show();
 }
 function open(s) { try { history.pushState({ story: 1 }, ""); } catch (e) {} begin(s); }
+function playRow(n) { row.at = n; serial = row.items[n].serial; begin(row.items[n].s); }
 function openSerial(s) { try { history.pushState({ serial: s.id }, ""); } catch (e) {} showChapters(s); }
 function showChapters(s) {
   serial = s; const done = far(s).done;
@@ -176,24 +197,42 @@ function showChapters(s) {
   }));
   const n = $("list").querySelector(".next"); if (n) n.scrollIntoView({ block: "center" });
 }
-function goHome() { serial = null; drawShelf(); $("player").hidden = $("chapters").hidden = true; $("home").hidden = false; }
+function goHome() { serial = row = picking = null; drawShelf(); $("player").hidden = $("chapters").hidden = true; $("home").hidden = false; }
 // goes back to the page before: the chapters, or all the stories
-function goBack() { run++; stop(); if (ac) ac.resume(); paused = false; keepAwake(false); const s = history.state && book.stories.find(x => x.id === history.state.serial); s ? showChapters(s) : goHome(); }
-const leave = () => { if (history.state && (history.state.story || history.state.serial)) history.back(); else goHome(); };
+function goBack() { run++; stop(); nextAt = 0; if (ac) ac.resume(); paused = false; keepAwake(false); const s = history.state && book.stories.find(x => x.id === history.state.serial); s ? showChapters(s) : goHome(); }
+const leave = () => { if (history.state && (history.state.story || history.state.serial || history.state.pick)) history.back(); else goHome(); };
 addEventListener("popstate", goBack);   // the phone's own Back button
 
 // ---- buttons and taps ----
 function drawShelf() {
   $("shelf").replaceChildren(...book.stories.map(s => {
-    const b = document.createElement("button"), t = document.createElement("span"); b.innerHTML = Art.scene(s.cover, s.sky, true); t.textContent = s.title; b.append(t); b.onclick = () => s.chapters ? openSerial(s) : open(s);
-    if (s.chapters) { const n = far(s).done, a = document.createElement("small"); b.className = "serial"; a.textContent = n < s.chapters.length ? `Chapter ${n + 1} of ${s.chapters.length} is next` : `All ${n} chapters read`; t.append(a); }
+    const b = document.createElement("button"), t = document.createElement("span"); b.innerHTML = Art.scene(s.cover, s.sky, true); t.textContent = s.title; b.append(t); b.onclick = () => picking ? pick(s) : s.chapters ? openSerial(s) : open(s);
+    if (s.chapters) { const n = far(s).done, a = document.createElement("small"); b.className = "serial"; a.textContent = n < s.chapters.length ? `Chapter ${n + 1} of ${s.chapters.length} is next` : picking ? `Chapter ${upNext(s) + 1} of ${n}, again` : `All ${n} chapters read`; t.append(a); }
     return b;
   }));
+  showPicks();
 }
+// choosing a few: each tap adds a story to the end of the row, a second tap takes it out
+const toItem = s => s.chapters ? { s: s.chapters[upNext(s)], serial: s } : { s, serial: null };
+const seconds = s => Object.keys(voice).filter(k => k.startsWith(s.id + "-") && !/b\d*$/.test(k)).reduce((n, k) => n + voice[k].d + PAGE_REST, 10);
+function pick(s) { const i = picking.indexOf(s); if (i >= 0) picking.splice(i, 1); else if (picking.length < MOST) picking.push(s); showPicks(); }
+function showPicks() {
+  const on = !!picking, n = on ? picking.length : 0;
+  $("home").classList.toggle("picking", on); $("few").textContent = on ? "Cancel" : "Play a few in a row"; $("startBar").hidden = !on;
+  [...$("shelf").children].forEach((b, k) => {
+    const i = on ? picking.indexOf(book.stories[k]) : -1; b.disabled = on && i < 0 && n === MOST; b.classList.toggle("picked", i >= 0);
+    if (on) { b.dataset.n = i < 0 ? "" : i + 1; b.setAttribute("aria-pressed", i >= 0); } else { delete b.dataset.n; b.removeAttribute("aria-pressed"); }
+  });
+  $("start").disabled = !n;
+  $("start").textContent = n ? `Start ${n === 1 ? "1 story" : n + " stories"}, about ${Math.round(picking.reduce((t, s) => t + seconds(toItem(s).s), 0) / 60)} minutes` : `Tap up to ${MOST} stories`;
+}
+$("few").onclick = () => { if (picking) return leave(); try { history.pushState({ pick: 1 }, ""); } catch (e) {} picking = []; drawShelf(); };
+$("start").onclick = () => { row = { items: picking.map(toItem), at: 0 }; picking = null; try { history.replaceState({ story: 1 }, ""); } catch (e) {} playRow(0); };
+$("startNext").onclick = () => playRow(row.at + 1); $("stopHere").onclick = () => goodNight();
 drawShelf();
 $("toHome").innerHTML = ICON.home; $("chaptersBack").innerHTML = ICON.back; $("chaptersBack").onclick = leave; $("back").innerHTML = ICON.back; $("next").innerHTML = ICON.next; $("resume").innerHTML = ICON.play;
 $("night").querySelector("svg").innerHTML = Art.things.moon("z");
-$("toHome").onclick = $("others").onclick = leave; $("again").onclick = () => begin(story);
+$("toHome").onclick = $("others").onclick = leave; $("again").onclick = () => row ? playRow(0) : begin(story);
 $("back").onclick = backward; $("next").onclick = forward;
 $("pause").onclick = () => setPaused(!paused); $("resume").onclick = () => setPaused(false);
 $("stage").addEventListener("pointerdown", e => {
@@ -208,7 +247,7 @@ $("stage").addEventListener("pointerdown", e => {
 });
 document.addEventListener("visibilitychange", () => {
   if ($("player").hidden || !$("night").hidden) return;
-  if (document.hidden) { if (narrated) setPaused(true); } else keepAwake(true);
+  if (document.hidden) { if (narrated && $("between").hidden) setPaused(true); } else keepAwake(true);
 });
 addEventListener("contextmenu", e => e.preventDefault());
 try { history.replaceState(null, ""); } catch (e) {}   // always starts at the shelf

@@ -7,6 +7,8 @@ opens full screen and works without internet.
 - **Choices**: two picture choices in each story. If nobody taps for 14 seconds, the story chooses and carries on.
 - **The Night Post**: one chapter a night. The phone remembers which chapter is next, and what was chosen in earlier chapters.
   A chapter opens when the one before it has been read to the end; read chapters can be played again.
+- **Play a few in a row**: tap up to three stories in order, then Start. The Night Post plays its next chapter. A short card shows between
+  stories, where you can stop; the screen only goes dark after the last one.
 - **Taps**: things in the pictures move and play a soft note. The narrator is never interrupted.
 - **Ending**: the characters fall asleep, the screen goes dark, and the phone is allowed to switch its screen off.
 - **Narrator on / You read** (top right): turns the voice and automatic page turning off, for reading aloud yourself.
