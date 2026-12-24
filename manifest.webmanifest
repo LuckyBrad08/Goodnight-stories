@@ -2,7 +2,7 @@
   "name": "Goodnight Stories",
   "short_name": "Goodnight",
   "description": "Bedtime stories with a narrator, pictures and choices",
-  "id": "./",
+  "id": "/Goodnight-stories/",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
