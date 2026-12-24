@@ -1,6 +1,146 @@
 {
 "goodnight": "Good night. Sleep tight, and sweet dreams.",
 "stories": [
+{"id":"night","title":"The Night Post","sky":["#243150","#7d8fa6"],"cover":"forest|cottage 288 378 1.1|badger 196 384 1",
+ "chapters":[
+{"id":"night1","title":"The Letter with No Name","sky":["#243150","#7d8fa6"],"cover":"forest|letter 280 326 1.1",
+ "flow":[
+ {"t":"At the edge of the wood, in a small, round house with a plain green door, there lived a badger called Hazel. And Hazel had a very special job.","s":"forest|moon 70 75 0.7|cottage 235 366 1.9|badger 90 376 1.4"},
+ {"t":"When everyone was asleep, Hazel carried the letters. She had a blue cap, and a big brown bag. She was the night post. Tip, tap, tip, tap, went her feet.","s":"street|moon 290 70 0.7|badger 180 378 1.7"},
+ {"t":"One night, when her bag was nearly empty, Hazel found one last letter. It was silver, and it shone a little in the dark. But there was no name on it.","s":"street|badger 105 378 1.6|letter:e 245 300 1.3"},
+ {"t":"There was only a picture, very small, and very neat. It was a picture of a door. And on the door, there was a star.","s":"street|letter 180 255 2.4"},
+ {"t":"“A house with a star on the door,” said Hazel. “I don't know that house. It must be a long way away.” And she looked up at the big, quiet night.","s":"hill|star 80 80 0.4|star 280 60 0.35|moon 190 90 0.8|badger 170 374 1.6"},
+ {"ask":"What should Hazel take with her? A little lantern? Or a flask of warm cocoa?",
+  "a":{"l":"A little lantern","i":"lamp","p":[
+   {"t":"Hazel took her little lantern down from its hook, and lit it. It made a small, round, golden light, just big enough for one badger.","s":"room|badger 120 376 1.7|lamp 260 374 1.5"},
+   {"t":"“There,” said Hazel. “Now I can see where I am going.” She shut her plain green door, and off she went. Tip, tap, tip, tap.","s":"forest|cottage 285 360 1.3|badger 130 376 1.5|lamp 205 378 0.9"}]},
+  "b":{"l":"Warm cocoa","i":"flask","p":[
+   {"t":"Hazel filled her flask with warm cocoa. It was brown, and sweet, and the steam curled up, and tickled her nose.","s":"room|badger 120 376 1.7|flask 260 374 1.5"},
+   {"t":"“There,” said Hazel. “Now I can be warm, wherever I am.” She shut her plain green door, and off she went. Tip, tap, tip, tap.","s":"forest|cottage 285 360 1.3|badger 130 376 1.5|flask 205 378 0.8"}]}},
+ {"t":"The path went in between the trees. The birds were asleep. The leaves were asleep. Nearly everything was asleep.","s":"forest|moon 285 75 0.7|bird:z 70 130 0.8|bird:z 110 134 0.7|badger 190 376 1.4"},
+ {"ask":"Who should Hazel ask about the star? Owl, up in the tree? Or Frog, down by the pond?",
+  "a":{"l":"Owl in the tree","i":"owl","p":[
+   {"t":"“Owl, have you ever seen a door with a star on it?” asked Hazel. Owl looked at the letter. Then he looked at Hazel. And he smiled a small, secret smile.","s":"tree|owl 235 215 1.2|badger 90 374 1.4|letter 160 330 0.5"},
+   {"t":"“I couldn't possibly say,” said Owl. “But the Sleepy Train goes everywhere. It stops at the station, tomorrow night.”","s":"tree|owl 235 215 1.4|badger 80 374 1.2"}]},
+  "b":{"l":"Frog by the pond","i":"frog","p":[
+   {"t":"“Frog, have you ever seen a door with a star on it?” asked Hazel. Frog looked at the letter. Then he looked at Hazel. And he smiled a small, secret smile.","s":"pond|frog 250 318 1.2|badger 85 374 1.4|letter 160 330 0.5"},
+   {"t":"“I couldn't possibly say,” said Frog. “But the Sleepy Train goes everywhere. It stops at the station, tomorrow night.”","s":"pond|frog 240 318 1.5|badger 75 374 1.2"}]}},
+ {"t":"So Hazel walked to the station. It was very small, with one tall lamp, and one long, soft bench. There was nobody there but the moon.","s":"rails|moon 90 80 0.9|bench 215 352 1.4|badger 95 356 1.3"},
+ {"on":"night1.0","t":["She put her little lantern down beside her. It lit up the letter, and the tiny door, and the tiny star.","She had a little sip of cocoa from her flask. It was warm, all the way down to her toes."],"s":["rails|bench 180 352 1.7|badger 165 338 1.2|lamp 270 354 1|letter 95 280 0.7","rails|bench 180 352 1.7|badger 165 338 1.2|flask 262 354 0.9"]},
+ {"t":"“Where are you, little door?” whispered Hazel. But the letter kept its secret. So she tucked it under her cap, where it was safe.","s":"rails|star 80 80 0.4|badger 180 356 2"},
+ {"t":"Then she lay down on the long, soft bench, and curled up, as round as a ball. Tomorrow, the train would come. Good night, letter. Good night, Hazel.","s":"rails|moon:z 280 80 0.9|bench 180 352 1.8|badgercurl 175 316 1.25"}
+ ]},
+
+{"id":"night2","title":"The End of the Line","sky":["#33283f","#96616a"],"cover":"rails|train 276 360 0.66",
+ "flow":[
+ {"t":"Do you remember Hazel, the badger who carries the night post? She had one silver letter, with no name, and a picture of a door with a star on it.","s":"rails|badger 110 356 1.7|letter 255 290 1.3"},
+ {"t":"Clickety clack, clickety clack. Along came the little red Sleepy Train, with its lamp shining in the dark. “All aboard,” said the train.","s":"rails|moon 280 80 0.8|train 185 362 1.35"},
+ {"t":"“I am looking for a house with a star on the door,” said Hazel. The train looked at the letter. And it smiled a small, secret smile. “Hop in,” it said.","s":"rails|badger 310 356 1.1|train 150 362 1.15"},
+ {"ask":"Where should Hazel sit? By the big window? Or next to Bear?",
+  "a":{"l":"By the window","i":"window","p":[
+   {"t":"Hazel sat by the big window, and put her nose close to the glass. The dark fields went by. The dark woods went by. And the stars came along too.","s":"carriage|badger 180 366 1.7"},
+   {"t":"She looked at every house. She saw a blue door, and a red door, and a door with a cat asleep in front of it. But there was no star.","s":"street|moon 285 75 0.7|badger 180 378 1.3"}]},
+  "b":{"l":"Next to Bear","i":"bear","p":[
+   {"t":"Hazel sat down next to Bear. He was very big, and very soft, and he was already asleep. His tummy went up and down. Up and down.","s":"carriage|bear:z 230 366 1.8|badger 95 366 1.4"},
+   {"t":"“Excuse me, Bear,” whispered Hazel. “Is there a star on your door?” “No,” said Bear, without opening his eyes. “Mine has a sock on it.”","s":"carriage|bear:z 215 366 2.1|badger 75 366 1.3"}]}},
+ {"t":"Clickety clack, clickety clack. The train went over a bridge, and under a hill, and all the way round a long, slow bend.","s":"rails|star 80 90 0.5|star 200 60 0.4|train 185 362 1.2"},
+ {"t":"At every stop, somebody got off, and went home to bed. “Good night,” said Hazel. “Good night,” said everyone. And soon, there was only Hazel.","s":"carriage|badger 180 366 1.8"},
+ {"ask":"What should Hazel do now? Count the stars? Or hum along with the train?",
+  "a":{"l":"Count the stars","i":"star","p":[
+   {"t":"Hazel counted the stars. One. Two. Three. Four. Five. You can count them too, very quietly.","s":"clouds|star 60 110 0.55|star 130 65 0.5|star 200 120 0.6|star 265 60 0.5|star 315 130 0.55"},
+   {"t":"Six. Seven. Eight. Nine. Ten. Every number was a little bit slower than the last. And Hazel gave a big, soft yawn.","s":"clouds|star:z 50 70 0.45|star:z 115 40 0.4|star:z 185 75 0.5|star:z 250 40 0.4|star:z 315 80 0.45|star:z 70 160 0.45|star:z 135 135 0.4|star:z 200 175 0.5|star:z 260 130 0.4|star:z 315 175 0.45"}]},
+  "b":{"l":"Hum along","i":"notes","p":[
+   {"t":"The train was humming, very low. So Hazel hummed too. Dum, dee, dum. You can hum along with them, if you like.","s":"carriage|notes 90 120 0.9|badger 180 366 1.7"},
+   {"t":"The hum went slower, and slower. Softer, and softer. Dum. Dee. Dum. And Hazel gave a big, soft yawn.","s":"carriage|notes 265 110 0.8|badger:z 180 366 1.7"}]}},
+ {"t":"And then the train stopped. There were no more rails. There was only soft sand, and the big, dark sea. “This is the end of the line,” said the train.","s":"shore|moon 285 75 0.7|train 165 350 1.1"},
+ {"t":"“But there is no star here,” said Hazel. “Not yet,” said the train. “Look.” And far away, over the water, a light went round and round. Slowly, slowly.","s":"beach|lighthouse 280 316 0.8|badger 100 384 1.3"},
+ {"on":"night1.0","t":["“It is too late to cross the sea tonight,” said the train. So Hazel hung up her little lantern, and it swung, very gently, to and fro.","“It is too late to cross the sea tonight,” said the train. So Hazel had a little sip of cocoa, and it made her ears feel warm."],"s":["carriage|badger 150 366 1.7|lamp 270 330 1.2","carriage|badger 150 366 1.7|flask 270 332 1"]},
+ {"t":"The train closed its eyes. Hazel lay down along the soft, wide seat, with the letter under her cap. Hush, went the sea. Hush. Good night, Train. Good night, Hazel.","s":"carriage|badgercurl 180 345 1.9"}
+ ]},
+
+{"id":"night3","title":"Over the Water","sky":["#1e2c50","#8a86a6"],"cover":"open|boat:h 280 378 1",
+ "flow":[
+ {"t":"Do you remember where we left Hazel? She was at the end of the line, by the big, dark sea. And the silver letter was safe under her cap.","s":"shore|moon 80 75 0.7|badger 180 376 1.8"},
+ {"t":"She walked down to the water. The light went round and round. Slowly, slowly. “Good evening, little badger,” said the little lighthouse.","s":"beach|lighthouse 268 318 1.35|badger 85 388 1.2"},
+ {"t":"“I am looking for a house with a star on the door,” said Hazel. The lighthouse smiled a small, secret smile. “Then you must go over the water,” it said.","s":"beach|lighthouse 268 318 1.2|badger 80 388 1.3|letter 160 270 0.7"},
+ {"ask":"How should Hazel cross the sea? In Dot, the little boat? Or on Nell, the whale?",
+  "a":{"l":"In Dot","i":"boat","p":[
+   {"t":"“Climb in,” said Dot, the smallest boat of all. Hazel sat down in the middle, and held on tight. And the little yellow sail filled up with wind.","s":"open|star 70 80 0.4|boat:h 180 345 1.75"},
+   {"t":"Up went Dot, and down went Dot. The water went swish, swish, along her sides. “I have never had a badger in me before,” said Dot.","s":"open|moon 285 75 0.7|boat:h 170 350 1.7"}]},
+  "b":{"l":"On Nell","i":"whale","p":[
+   {"t":"“Climb on,” said Nell, the little whale. Hazel sat down on Nell's wide, smooth back, and held on tight. And Nell swished her big, soft tail.","s":"open|star 70 80 0.4|badger 195 252 1|whale 180 310 1.5"},
+   {"t":"Up went Nell, and down went Nell. The water went swish, swish, along her sides. “I have never had a badger on me before,” said Nell.","s":"open|moon 285 75 0.7|badger 185 248 1|whale 170 306 1.5"}]}},
+ {"t":"Out in the middle of the sea, it was very, very quiet. There was water below, and sky above, and stars in both of them.","s":"open|star 70 70 0.45|star 180 110 0.5|star 295 60 0.45|star 110 340 0.3|star 235 365 0.3"},
+ {"t":"“It is so big,” said Hazel, in a small voice. “And I am so little.” Hush, said the sea. Hush, hush.","s":"open|moon 180 90 1"},
+ {"ask":"Where should Hazel look? At the fishes, down below? Or at the moon, up above?",
+  "a":{"l":"Down at the fishes","i":"fish","p":[
+   {"t":"Hazel looked down. There were all the little fishes, fast asleep, side by side. And the sea was rocking every one of them.","s":"sea|fish:z 95 150 1.1|fish:z 250 190 1.3|fish:z 130 270 1|fish:z 265 310 1.1|weed 40 395 1.2|weed 320 395 1.4"},
+   {"t":"“It is big enough to rock everybody,” said Hazel. “Even the little ones.” And after that, the sea felt just the right size.","s":"open|star 80 80 0.4|badger 180 505 3"}]},
+  "b":{"l":"Up at the moon","i":"moon","p":[
+   {"t":"Hazel looked up. There was the moon, wrapped up in its soft, white blanket. And it was shining down on every wave.","s":"open|moon:b 180 150 1.9"},
+   {"t":"“It is big enough to shine on everybody,” said Hazel. “Even the little ones.” And after that, the night felt just the right size.","s":"open|moon:b 290 75 0.7|badger 170 505 3"}]}},
+ {"t":"Then the air grew cool, and a snowflake landed on Hazel's nose. And then another. “Look,” said Hazel. “Land.” And there it was, all blue and white.","s":"snow|flakes 110 120 1.2|flakes 270 160 1.1|badger 180 376 1.4"},
+ {"on":"night3.0","t":["“This is as far as I go,” said Dot, and she gave a small, salty yawn. “Thank you, Dot,” said Hazel. “Sleep well.”","“This is as far as I go,” said Nell, and she gave a big, bubbly yawn. “Thank you, Nell,” said Hazel. “Sleep well.”"],"s":["snow|boat:z 230 366 1.5|badger 75 378 1.3","snow|whale:z 235 355 1.3|badger 70 380 1.2"]},
+ {"t":"A small penguin was waiting in the snow. “I am Posy,” she said. “You must be tired. Come and sleep at my house.” And she smiled a small, secret smile.","s":"snow|penguin 245 376 1.5|badger 105 378 1.5"},
+ {"t":"So Hazel lay down, in the soft, deep quiet, with the letter under her cap. Outside, the snow came down, and it did not make a sound. Good night, Posy. Good night, Hazel.","s":"snow|flakes 100 110 1.1|moon:z 285 80 0.7|penguin:z 290 368 1.2|badgercurl 140 378 1.7"}
+ ]},
+
+{"id":"night4","title":"Up the White Mountain","sky":["#28304f","#7f8fb8"],"cover":"snow|badger 236 384 0.95|penguin 305 384 0.95",
+ "flow":[
+ {"t":"Do you remember Posy, the penguin? Hazel had slept at her house, as warm as a bun. And the silver letter was still there, safe under her cap.","s":"snow|moon 285 80 0.7|penguin 240 376 1.6|badger 105 378 1.6"},
+ {"t":"“I am looking for a house with a star on the door,” said Hazel. “Ask Grandmother Dragon,” said Posy. “She lives at the top of the mountain, and she knows nearly everything.”","s":"snow|penguin 250 376 1.5|badger 100 378 1.5|letter 175 270 0.7"},
+ {"t":"“Is she a very big dragon?” asked Hazel. “Yes,” said Posy. “And she gives very big hugs.” So that was all right.","s":"snow|star 70 80 0.4|penguin 235 376 1.9|badger 95 378 1.4"},
+ {"ask":"Which way should they go? Through the sparkling ice cave? Or over the soft, snowy hills?",
+  "a":{"l":"The ice cave","i":"icicles","p":[
+   {"t":"They went in, through the ice. It was blue inside, and it sparkled. “Hello,” called Hazel. “Hello. Hello. Hello,” said the ice, softer and softer.","s":"icecave|penguin 240 376 1.3|badger 115 378 1.5"},
+   {"t":"“Good night,” called Posy. “Good night. Good night. Good night,” said the ice. You can say it too, very softly. Good night. Good night.","s":"icecave|penguin 215 376 1.6|badger 85 378 1.2"}]},
+  "b":{"l":"The snowy hills","i":"footprints","p":[
+   {"t":"They went over the hills. Crunch, crunch, went the snow. And behind them was a long line of footprints, big ones and small ones, side by side.","s":"snow|footprints 180 392 1.8|penguin 265 340 0.9|badger 200 338 1"},
+   {"t":"“Look how far we have come,” said Hazel. It was a very long way, for such small feet. So they sat down, for a little rest.","s":"snow|moon 80 80 0.8|penguin 240 376 1.4|badger 125 378 1.6"}]}},
+ {"t":"At the very top was a warm, round cave. And there was Grandmother Dragon, with her golden glasses, and little Ember beside her. “Come in, come in,” she said.","s":"cave|granny 215 376 2.1|dragon 80 378 1.3"},
+ {"ask":"What should they have by the fire? A bowl of hot soup? Or a very big hug?",
+  "a":{"l":"Hot soup","i":"bowl","p":[
+   {"t":"Grandmother made soup, in her biggest bowl, and warmed it up with one small puff of fire. It smelled of carrots, and of butter.","s":"cave|granny 225 376 2|bowl 90 380 1.4"},
+   {"t":"Hazel had one spoon, and another spoon, and another. Her paws grew warm. Her ears grew warm. Even her bag felt warm.","s":"cave|badger 150 378 1.9|bowl 280 380 1.3"}]},
+  "b":{"l":"A big hug","i":"granny","p":[
+   {"t":"Grandmother put one big, soft wing around Hazel, and one big, soft wing around Posy. It was like being in a tent, on a warm night.","s":"cave|granny 180 372 2.4|badger 85 380 1.3|penguin 275 380 1.2"},
+   {"t":"Thump, thump, went Grandmother's heart. It was slow, and steady. Hazel's paws grew warm. Her ears grew warm. Even her bag felt warm.","s":"cave|granny:z 180 372 2.4|badger:z 85 380 1.3|penguin:z 275 380 1.2"}]}},
+ {"t":"Then Hazel took out the silver letter. “I have looked, and I have looked,” she said. “But I can't find the door with the star.” And her voice was very small.","s":"cave|badger 120 378 1.8|letter 260 300 1.2"},
+ {"t":"Grandmother looked over the top of her glasses. “Ah,” she said. “I know that door. But you can't find it by going away. You can only find it by going home.”","s":"cave|granny 220 376 2.3|badger 70 378 1.2"},
+ {"t":"“Home?” said Hazel. “But there is no star on my door.” Grandmother smiled a small, secret smile. “Sleep now,” she said. “Tomorrow, I will take you.”","s":"cave|granny 235 376 2|badger 90 378 1.4"},
+ {"on":"night1.0","t":["Hazel put her little lantern down by the wall. Ember looked at it for a long, long time. “I like your light,” he whispered.","Hazel shared her cocoa with Ember. It gave him a small, brown moustache, and he did not mind at all."],"s":["cave|dragon 215 378 1.6|lamp 125 380 1.1|badger 55 378 1.1","cave|dragon 215 378 1.6|flask 125 380 0.9|badger 55 378 1.1"]},
+ {"t":"The fire was low. The cave was warm. Hazel closed her eyes, and thought about her own small, round house. Good night, Ember. Good night, Grandmother. Good night, Hazel.","s":"cave|granny:z 270 368 1.6|dragoncurl 255 392 0.9|badgercurl 105 380 1.5"}
+ ]},
+
+{"id":"night5","title":"The Star on the Door","sky":["#2b2a50","#a88a8f"],"cover":"clouds|flying 262 336 0.7",
+ "flow":[
+ {"t":"This is the last part of the story. Do you remember the silver letter, and the door with a star on it? Tonight, Hazel is going home.","s":"cave|badger 110 378 1.7|letter 255 300 1.3"},
+ {"t":"“Climb up,” said Grandmother Dragon. So Hazel climbed up, onto her wide, warm back. She was not very heavy. Only one badger, and one bag, and one letter.","s":"hill|moon 80 80 0.7|granny 225 374 2|badger 85 376 1.3"},
+ {"t":"Whoosh, went Grandmother's wings, as soft as curtains. And up they went, and up, and up, into the warm, dark sky.","s":"hill|star 70 70 0.4|star 290 60 0.4|flying 180 230 1.4"},
+ {"ask":"Which way should they fly? Low, over the sea? Or high, over the clouds?",
+  "a":{"l":"Over the sea","i":"lighthouse","p":[
+   {"t":"They flew low, over the sea. The boats were asleep. The fishes were asleep. And the lighthouse winked at them, as they went by.","s":"bay|lighthouse 285 318 0.9|flying 130 170 1|boat:z 90 384 0.8"},
+   {"t":"“Good night, sea,” whispered Hazel. “Good night, little lighthouse.” And the light went round and round, to show them the way.","s":"bay|lighthouse 268 318 1.2|flying 105 140 0.8|redboat:z 60 384 0.7|greenboat:z 145 388 0.7"}]},
+  "b":{"l":"Over the clouds","i":"cloud","p":[
+   {"t":"They flew high, over the clouds. The clouds were white and round, like a field full of sleeping sheep. And the moon was there, all tucked in.","s":"clouds|moon:b 285 85 0.9|flying 150 210 1.2"},
+   {"t":"“Good night, clouds,” whispered Hazel. “Good night, Moon.” And the moon shone a little bit brighter, to show them the way.","s":"clouds|moon:b 180 110 1.5|flying 150 270 0.8"}]}},
+ {"t":"Down below was a little red train, fast asleep. Down below was the wood, and the pond, and the path. And down below was a small, round house.","s":"forest|cottage 200 366 1.2|flying 110 110 0.7"},
+ {"t":"Grandmother landed, without a sound. Hazel looked at her plain green door. But it was not plain any more. On the door, there was a star.","s":"forest|cottage:s 180 372 2.5"},
+ {"t":"“Oh,” said Hazel. “It is my house.” And she looked at the silver letter. “Then this letter is for me.” Nobody had ever sent the night post a letter before.","s":"forest|cottage:s 260 364 1.6|badger 95 378 1.7|letter 175 270 0.8"},
+ {"ask":"Where should Hazel open it? On the doorstep, under the stars? Or tucked up in bed?",
+  "a":{"l":"On the doorstep","i":"cottage:s","p":[
+   {"t":"Hazel sat down on the doorstep, under the stars, and opened the letter. Crinkle, went the paper. It was from Owl, and Frog, and the train, and everyone.","s":"forest|star 70 70 0.4|cottage:s 225 364 2|badger 110 380 1.4"},
+   {"t":"“Dear Hazel,” said the letter. “You bring letters to all of us. So this one is for you. We painted you a star, so that you can always find your way home.”","s":"forest|cottage:s 290 360 1.1|letter:o 150 270 2.2"}]},
+  "b":{"l":"In bed","i":"badgerbed","p":[
+   {"t":"Hazel climbed into bed, pulled up her blanket, and opened the letter. Crinkle, went the paper. It was from Owl, and Frog, and the train, and everyone.","s":"room|badgerbed:w 180 376 1.8"},
+   {"t":"“Dear Hazel,” said the letter. “You bring letters to all of us. So this one is for you. We painted you a star, so that you can always find your way home.”","s":"room|letter:o 180 265 2.4"}]}},
+ {"t":"Hazel read it two times. Then she read it one more time, because it was so nice. And she put it under her pillow, where it was safe.","s":"room|badger 120 376 1.7|letter:o 255 340 1.1"},
+ {"on":"night1.0","t":["She hung her little lantern back up on its hook, and blew it out. She did not need it now.","She drank the very last drop of cocoa. It was still a little bit warm."],"s":["room|badger 130 376 1.7|lamp:e 265 374 1.4","room|badger 130 376 1.7|flask 265 374 1.3"]},
+ {"t":"Owl was asleep. Frog was asleep. The train, and the boats, and the penguins were asleep. And in the small, round house, with the star on the door, so was Hazel.","s":"room|badgerbed 180 376 1.8"},
+ {"t":"And if you close your eyes, very softly, you might see a star on your own door too. Good night, Hazel. Good night, everyone. And good night to you.","s":"forest|moon:z 285 80 0.8|star:z 80 80 0.4|cottage:s 180 372 2.2"}
+ ]}
+ ]},
+
 {"id":"moon","title":"The Moon's Blanket","sky":["#12343b","#3d7371"],"cover":"hill|moon:c 262 150 1.05|fox 135 374 1.6",
  "flow":[
  {"t":"One quiet night, a little fox called Fern looked up at the sky. The moon was shivering. Shiver, shiver, went the moon.","s":"hill|moon:c 265 95 1.1|fox 120 370 1.5"},

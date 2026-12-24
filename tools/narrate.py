@@ -13,17 +13,17 @@ from pathlib import Path
 import numpy as np
 
 SAY = {"Giraffe": "Jiraffe"}                    # words the voice gets wrong, spelled the way they sound: {"Zuri": "Zoori"}
-NAMES = "Fern, Nell, Zuri, Pim, Bo, Dot, Puffin, Posy, Ember"   # helps the recogniser to spell the characters
+NAMES = "Fern, Nell, Zuri, Pim, Bo, Dot, Puffin, Posy, Ember, Hazel"   # helps the recogniser to spell the characters
 TAKES = 5                         # how often a misread line is tried
 LOUDNESS = -19
 APP = Path(__file__).resolve().parent.parent
-DIGITS = dict(zip("12345", "one two three four five".split()))
+DIGITS = {str(i + 1): w for i, w in enumerate("one two three four five six seven eight nine ten".split())}
 
 
 def lines(book):
     """Every spoken line as (key, text). app.js builds the same keys."""
     yield "goodnight", book["goodnight"]
-    for s in book["stories"]:
+    for s in [c for s in book["stories"] for c in s.get("chapters", [s])]:
         for i, step in enumerate(s["flow"]):
             k = f"{s['id']}-{i}"
             if "ask" in step:

@@ -1,10 +1,12 @@
 # Goodnight Stories
 
-Ten narrated bedtime stories for a five-year-old, on a phone held upright. A web app that installs on Android,
+Ten narrated bedtime stories and one longer story in five chapters for a five-year-old, on a phone held upright. A web app that installs on Android,
 opens full screen and works without internet.
 
 - **Narrator**: recorded in advance with the Reverb-TTS voice model (voice `en_female_narrator`). Each word lights up as it is read.
 - **Choices**: two picture choices in each story. If nobody taps for 14 seconds, the story chooses and carries on.
+- **The Night Post**: one chapter a night. The phone remembers which chapter is next, and what was chosen in earlier chapters.
+  A chapter opens when the one before it has been read to the end; read chapters can be played again.
 - **Taps**: things in the pictures move and play a soft note. The narrator is never interrupted.
 - **Ending**: the characters fall asleep, the screen goes dark, and the phone is allowed to switch its screen off.
 - **Narrator on / You read** (top right): turns the voice and automatic page turning off, for reading aloud yourself.
@@ -20,6 +22,7 @@ Chrome says "already installed". That is why there is an Android app too.
 ## Change or add a story
 Words, choices and pictures are all in `stories.json`. A picture is written as `place|thing x y size|thing:mood x y size`;
 the places and things are listed in `art.js`.
+A story with `chapters` is a list of stories; `"on":"night1.0"` picks the words that match the first choice made in chapter `night1`.
 
 1. Edit `stories.json`.
 2. Record the narrator: `python3 tools/narrate.py` (what it needs is at the top of that file). Only changed lines are

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Goodnight Stories</title>
-<meta name="claude:search" content="Interactive bedtime story app for young children. A recorded narrator reads ten illustrated night-time stories while each word lights up. The child taps the pictures and makes two picture choices in each story, and every path ends with the characters asleep. Dusky, softly coloured storybook art for a phone held upright.">
+<meta name="claude:search" content="Interactive bedtime story app for young children. A recorded narrator reads ten illustrated night-time stories, and one longer story in five chapters that remembers where you stopped, while each word lights up. The child taps the pictures and makes two picture choices in each story, and every path ends with the characters asleep. Dusky, softly coloured storybook art for a phone held upright.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1b2427">
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,6 +19,10 @@
   <div id="shelf"></div>
   <p id="saved" role="status"></p>
 </main>
+<main id="chapters" hidden>
+  <header><button id="chaptersBack" aria-label="All stories"></button><h1 id="chaptersTitle"></h1></header>
+  <div id="list"></div>
+</main>
 <main id="player" hidden>
   <div id="stage"><div id="cards" hidden></div><button id="resume" hidden aria-label="Carry on"></button></div>
   <div id="words"></div>
@@ -31,6 +35,7 @@
   <div id="night" hidden>
     <svg viewBox="-70 -70 140 140" aria-hidden="true"></svg>
     <h2>Good night</h2>
+    <p id="tomorrow"></p>
     <div><button id="again">Same story again</button><button id="others">All stories</button></div>
   </div>
 </main>

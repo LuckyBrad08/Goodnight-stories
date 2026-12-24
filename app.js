@@ -18,6 +18,13 @@ try { narrated = localStorage.getItem("goodnight-narrator") !== "off"; } catch (
 function showNarrator() { $("narrator").innerHTML = (narrated ? ICON.on : ICON.off) + (narrated ? "Narrator on" : "You read"); $("narrator").setAttribute("aria-pressed", narrated); }
 $("narrator").onclick = () => { narrated = !narrated; try { localStorage.setItem("goodnight-narrator", narrated ? "on" : "off"); } catch (e) {} showNarrator(); };
 
+// ---- the chapter story remembers how far you are, and what was chosen ----
+let progress = {};   // { night: { done: 2, picks: { night1: "ab", night2: "ba" } } }
+try { progress = JSON.parse(localStorage.getItem("goodnight-chapters")) || {}; } catch (e) {}
+const keep = () => { try { localStorage.setItem("goodnight-chapters", JSON.stringify(progress)); } catch (e) {} };
+const far = s => progress[s.id] || (progress[s.id] = { done: 0, picks: {} });
+let serial = null;   // the chapter story that is open, if any
+
 // ---- sound ----
 let ac = null;
 const clips = new Map();
@@ -58,8 +65,12 @@ function page(p) {   // -> what to show and which recording to play (narrate.py 
   const s = story.flow[p.i], k = `${story.id}-${p.i}`;
   if (p.side) { const q = s[p.side].p[p.j]; return { key: k + p.side + p.j, text: q.t, scene: q.s }; }
   if (s.ask) return { key: k, text: s.ask, ask: s };
-  if (Array.isArray(s.t)) { const c = picks[asks()[s.on]] || "a", n = c === "b" ? 1 : 0; return { key: k + c, text: s.t[n], scene: s.s[n] }; }
+  if (Array.isArray(s.t)) { const c = chosen(s.on), n = c === "b" ? 1 : 0; return { key: k + c, text: s.t[n], scene: s.s[n] }; }
   return { key: k, text: s.t, scene: s.s };
+}
+function chosen(on) {   // which side was picked: 0 = the first choice of this story, "night1.0" = the first choice of that chapter
+  const [ch, n] = typeof on === "string" ? on.split(".") : [story.id, on];
+  return (ch === story.id ? picks[asks()[n]] : (far(serial).picks[ch] || "")[n]) || "a";
 }
 function after(p) {
   const s = story.flow[p.i];
@@ -130,7 +141,7 @@ function tick() {
   } else if (t > v.d + PAGE_REST) forward();
 }
 function stop() { if (src) { try { src.stop(); } catch (e) {} src = null; } now = null; }
-function choose(c, n) { if (!page(at()).ask) return; chime(n + 2); picks[at().i] = c; forward(); }
+function choose(c, n) { if (!page(at()).ask) return; chime(n + 2); picks[at().i] = c; if (serial) { far(serial).picks[story.id] = asks().map(i => picks[i] || "a").join(""); keep(); } forward(); }
 function forward() { const n = after(at()); if (n) { trail.push(n); show(); } else if (!page(at()).ask) finish(); }
 function backward() { if (trail.length < 2) return; trail.pop(); if (page(at()).ask) delete picks[at().i]; show(); }
 function setPaused(on) {
@@ -140,24 +151,47 @@ function setPaused(on) {
 }
 async function finish() {
   const me = ++run; stop(); keepAwake(false); $("night").hidden = false;
+  let next = null;
+  if (serial) { const n = serial.chapters.indexOf(story) + 1; far(serial).done = Math.max(far(serial).done, n); keep(); next = serial.chapters[n]; }
+  $("tomorrow").textContent = next ? "Tomorrow night: " + next.title : ""; $("again").textContent = serial ? "Read it again" : "Same story again"; $("others").textContent = serial ? "All chapters" : "All stories";
   if (!narrated) return;
   try { const b = await clip("goodnight"); if (me !== run) return; src = ac.createBufferSource(); src.buffer = b; src.connect(ac.destination); src.start(ac.currentTime + 2); } catch (e) {}
 }
 
 function begin(s) {
   wakeSound(); story = s; trail = [{ i: 0 }]; picks = {};
-  $("home").hidden = true; $("player").hidden = false; $("night").hidden = true;
+  $("home").hidden = $("chapters").hidden = true; $("player").hidden = false; $("night").hidden = true;
   $("stage").querySelectorAll(".scene").forEach(x => x.remove());
   keepAwake(true); show();
 }
 function open(s) { try { history.pushState({ story: 1 }, ""); } catch (e) {} begin(s); }
-function goHome() { run++; stop(); if (ac) ac.resume(); paused = false; keepAwake(false); $("player").hidden = true; $("home").hidden = false; }
-const leave = () => { if (history.state && history.state.story) history.back(); else goHome(); };
-addEventListener("popstate", goHome);   // the phone's own Back button
+function openSerial(s) { try { history.pushState({ serial: s.id }, ""); } catch (e) {} showChapters(s); }
+function showChapters(s) {
+  serial = s; const done = far(s).done;
+  $("home").hidden = $("player").hidden = true; $("chapters").hidden = false; $("chaptersTitle").textContent = s.title;
+  $("list").replaceChildren(...s.chapters.map((c, i) => {
+    const b = document.createElement("button"), t = document.createElement("span"), a = document.createElement("small"), h = document.createElement("b");
+    b.innerHTML = Art.scene(c.cover, c.sky, true); b.className = i < done ? "read" : i === done ? "next" : "later"; b.disabled = i > done;
+    a.textContent = `Chapter ${i + 1}` + (i < done ? ", read" : i === done ? ", next" : ""); h.textContent = i > done ? "Not yet" : c.title; t.append(a, h); b.append(t); b.onclick = () => open(c); return b;
+  }));
+  const n = $("list").querySelector(".next"); if (n) n.scrollIntoView({ block: "center" });
+}
+function goHome() { serial = null; drawShelf(); $("player").hidden = $("chapters").hidden = true; $("home").hidden = false; }
+// goes back to the page before: the chapters, or all the stories
+function goBack() { run++; stop(); if (ac) ac.resume(); paused = false; keepAwake(false); const s = history.state && book.stories.find(x => x.id === history.state.serial); s ? showChapters(s) : goHome(); }
+const leave = () => { if (history.state && (history.state.story || history.state.serial)) history.back(); else goHome(); };
+addEventListener("popstate", goBack);   // the phone's own Back button
 
 // ---- buttons and taps ----
-$("shelf").replaceChildren(...book.stories.map(s => { const b = document.createElement("button"), t = document.createElement("span"); b.innerHTML = Art.scene(s.cover, s.sky, true); t.textContent = s.title; b.append(t); b.onclick = () => open(s); return b; }));
-$("toHome").innerHTML = ICON.home; $("back").innerHTML = ICON.back; $("next").innerHTML = ICON.next; $("resume").innerHTML = ICON.play;
+function drawShelf() {
+  $("shelf").replaceChildren(...book.stories.map(s => {
+    const b = document.createElement("button"), t = document.createElement("span"); b.innerHTML = Art.scene(s.cover, s.sky, true); t.textContent = s.title; b.append(t); b.onclick = () => s.chapters ? openSerial(s) : open(s);
+    if (s.chapters) { const n = far(s).done, a = document.createElement("small"); b.className = "serial"; a.textContent = n < s.chapters.length ? `Chapter ${n + 1} of ${s.chapters.length} is next` : `All ${n} chapters read`; t.append(a); }
+    return b;
+  }));
+}
+drawShelf();
+$("toHome").innerHTML = ICON.home; $("chaptersBack").innerHTML = ICON.back; $("chaptersBack").onclick = leave; $("back").innerHTML = ICON.back; $("next").innerHTML = ICON.next; $("resume").innerHTML = ICON.play;
 $("night").querySelector("svg").innerHTML = Art.things.moon("z");
 $("toHome").onclick = $("others").onclick = leave; $("again").onclick = () => begin(story);
 $("back").onclick = backward; $("next").onclick = forward;
@@ -177,6 +211,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { if (narrated) setPaused(true); } else keepAwake(true);
 });
 addEventListener("contextmenu", e => e.preventDefault());
+try { history.replaceState(null, ""); } catch (e) {}   // always starts at the shelf
 showNarrator(); requestAnimationFrame(tick);
 
 // ---- works without internet: keep every recording on the phone ----
